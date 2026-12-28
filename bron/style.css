@@ -13,9 +13,10 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 [hidden]{display:none!important}
 #app{display:flex;height:100vh;height:100dvh}
 #panel{width:var(--w);flex:none;display:flex;flex-direction:column;border-right:1px solid var(--ink);background:var(--paper);position:relative;z-index:5}
-.brand{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 4px}
+.brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 16px 4px}
 .brand>svg{height:38px;width:auto;display:block}
-#panelToggle{display:none}
+#tabs{display:none}
+.tab{display:contents}.tab>*{flex-shrink:0}
 #mine{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 9px}
 #mine svg{width:16px;height:16px}#mineN:empty{display:none}
 #tools>*{flex-shrink:0}
@@ -133,7 +134,7 @@ details[open] summary svg{transform:rotate(180deg)}
 #attr{background:rgba(245,243,236,.85);padding:1px 5px;border-radius:2px}
 #attr a{color:inherit}
 dialog{border:1px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);padding:20px 22px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto}
-#areaRow{display:flex;align-items:center;gap:10px;padding:2px 16px 8px}#areaRow button{min-height:36px}#areaRow[hidden]{display:none}#areaRow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#areaRow{display:flex;align-items:center;gap:10px;flex:1 0 100%;padding:8px 0 4px}#areaRow button{min-height:36px}#area .an{display:none}#areaRow[hidden]{display:none}#areaRow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #areaIn{width:100%;height:46px;font:inherit;font-size:16px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);padding:0 12px;margin:6px 0 4px;-webkit-appearance:none;appearance:none}#dArea .lab{display:block;margin-top:14px}
 #areaList{list-style:none;margin:4px 0 12px;padding:0}#areaList li{border-top:1px solid #D5D4CB}#areaList li:last-child{border-bottom:1px solid #D5D4CB}#areaList button{width:100%;min-height:50px;border:0;border-radius:0;background:none;text-align:left;padding:7px 4px;display:flex;flex-direction:column;gap:1px}#areaList small{color:var(--soft);font-size:13px;font-weight:400}
 dialog.wide{width:min(780px,calc(100vw - 32px))}
@@ -178,12 +179,21 @@ dialog .row{flex-wrap:wrap;margin-top:6px}
 @media (max-height:760px) and (min-width:761px){#tools{gap:8px}.brand{padding-top:6px}.brand>svg{height:32px}.pad canvas{aspect-ratio:8/4.4}.ex svg{height:24px}.go{padding:8px 16px}}
 @media (max-width:760px){
   #app{flex-direction:column-reverse}
-  #panel{width:100%;border-right:0;border-top:1px solid var(--ink);max-height:47dvh}
+  #panel{width:100%;border-right:0;border-top:1px solid var(--ink);max-height:66dvh}
+  #tabs{display:grid;grid-template-columns:1fr 1.05fr 1.35fr 1.15fr;border-top:1px solid var(--ink)}
+  #tabs button{border:0;border-right:1px solid var(--line);border-radius:0;background:none;min-width:0;min-height:52px;padding:6px 7px 7px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}
+  #tabs button:last-child{border-right:0}#tabs b,#tabs small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}#tabs b{font-size:13.5px}#tabs small{font-size:12px;color:var(--soft)}
+  #tabs button[aria-expanded=true]{background:var(--ink);color:var(--paper)}#tabs button[aria-expanded=true] small{color:#C9CDC8}
+  #tools{padding:12px 14px 14px;gap:14px;border-top:1px solid var(--ink)}#tools>.tab{display:none}#tools>.tab.on{display:flex;flex-direction:column;gap:14px}
+  .tab[data-tab=vorm] .ex{order:-1}.pad canvas{aspect-ratio:8/4.5}.bar button{min-height:42px}
+  .tab[data-tab=start] .plek,.tab[data-tab=start] #pinRow{order:3}.tab[data-tab=start] .field{display:block}.tab[data-tab=start] .field>.lab{display:block;margin-bottom:5px}
+  .tab[data-tab=start] .row{flex-wrap:wrap}#startTxt{flex:1 0 100%!important;font-size:14px}#here,#pick,#unpick{flex:1;white-space:nowrap}#tools .row button{min-height:44px}
+  #viaList{margin-left:0!important;padding-left:0}
+  #panel:not(.shut)~#stage :is(#full,#center){display:none}
+  #prefs{border:0;padding:0;margin:0}#prefs summary{display:none}#prefs .opt{padding:9px 0}#prefs .opt:first-of-type{padding-top:0}
+  #panel:not(.shut)~#stage #sheet{display:block}#panel:not(.shut)~#stage :is(#acts,#alts,#facts dl){display:none}#panel:not(.shut)~#stage #facts{display:flex;align-items:baseline;justify-content:space-between;gap:12px}#panel:not(.shut)~#stage #km{font-size:22px}
   #panel.shut #tools{display:none}
-  #panelToggle{display:flex;align-items:center;gap:6px;min-height:40px}
-  #panelToggle svg{transition:transform .15s}#panel.shut #panelToggle svg{transform:rotate(180deg)}
-  #areaRow{padding:0 14px 7px}#areaRow button{min-height:40px}
-  .brand{padding:6px 14px;gap:6px}.brand>svg{height:28px;margin-right:auto}#mine{min-height:40px}#mine span{display:none}#panelToggle span{font-size:13px}
+  .brand{flex-wrap:nowrap;padding:6px 14px;gap:6px}#areaRow{flex:0 1 auto;min-width:0;padding:0}#areaRow .lab,#areaRow b,#area .ag{display:none}#area{min-width:0;max-width:46vw;padding:0 10px}#areaRow #area{min-height:40px}#area .an{display:flex;align-items:center;gap:5px;min-width:0}#area .an svg{width:17px;height:17px;flex:none}#areaNm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.brand>svg{height:28px;margin-right:auto}#mine{min-height:40px}#mine span{display:none}
   #savedList li{grid-template-columns:auto minmax(0,1fr)}#savedList .btns{grid-column:1/-1}#savedList .btns button{min-height:40px}#savedList .btns .open2{flex:1}
   dialog{padding:16px 14px}
   .go{padding:8px 14px}
@@ -248,3 +258,4 @@ body.nav #panel,body.nav #top,body.nav #bottom,body.nav #mapTools{display:none}
 #dRun details{margin:14px 0 12px}
 kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;border-radius:3px;padding:2px 5px;opacity:.8}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:350px){#tabs{grid-template-columns:.8fr 1.05fr 1.45fr 1.3fr}#tabs button{padding:6px 5px}#tabs b{font-size:12px;letter-spacing:-.01em}#tabs small{font-size:11px}#panel.shut~#stage #sheet{display:block}#acts{border-left:0;border-top:1px solid var(--line)}}

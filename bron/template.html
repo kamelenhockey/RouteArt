@@ -16,10 +16,11 @@
   <div class="brand">
     <svg viewBox="0 0 172 42" role="img" aria-label="RouteArt"><path d="M6 33V5h11.5a7.8 7.8 0 0 1 0 15.6H6.5L20 33q2.5 5 9 5H166" fill="none" stroke="#EF4823" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="166" cy="38" r="3.6" fill="#162226"/><text x="29" y="31" font-family="'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-weight="700" font-size="32" letter-spacing="-.8" textLength="126" lengthAdjust="spacingAndGlyphs" fill="#162226">outeArt</text></svg>
     <button id="mine" aria-haspopup="dialog"><svg class="i" viewBox="0 0 20 20"><path d="M5 3h10v14l-5-4-5 4z"/></svg><span>Mijn routes</span><b id="mineN" class="num"></b></button>
-    <button id="panelToggle" aria-expanded="true" aria-controls="tools"><span>Bediening</span><svg class="i" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+    <div id="areaRow" hidden><span class="lab">Gebied</span><b id="areaTxt">Groningen</b><button id="area" aria-haspopup="dialog"><span class="ag">Ander gebied</span><span class="an"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s-5.5-5.3-5.5-9.5a5.5 5.5 0 0 1 11 0C15.5 12.7 10 18 10 18z"/><circle cx="10" cy="8.5" r="1.8"/></svg><span id="areaNm">Groningen</span></span></button></div>
   </div>
-  <div id="areaRow" hidden><span class="lab">Gebied</span><b id="areaTxt">Groningen</b><button id="area" aria-haspopup="dialog">Ander gebied</button></div>
+  <div id="tabs" role="group" aria-label="Instellingen voor je route"><button data-tab="vorm" aria-controls="tools" aria-expanded="false"><b>Vorm</b><small id="tbV"></small></button><button data-tab="afstand" aria-controls="tools" aria-expanded="false"><b>Afstand</b><small id="tbA" class="num"></small></button><button data-tab="start" aria-controls="tools" aria-expanded="false"><b>Start en park</b><small id="tbS"></small></button><button data-tab="wens" aria-controls="tools" aria-expanded="false"><b>Voorkeuren</b><small id="tbW"></small></button></div>
   <div id="tools">
+    <div class="tab" data-tab="vorm">
     <div class="padhold">
       <div class="pad">
         <canvas id="pad" width="640" height="400" role="img" aria-label="Tekenvlak. Teken één doorlopende lijn met muis, pen of vinger."></canvas>
@@ -35,6 +36,8 @@
     </div>
     <div id="padMsg" role="alert" hidden></div>
     <div class="ex" id="examples" role="group" aria-label="Voorbeeldvormen"></div>
+    </div>
+    <div class="tab" data-tab="afstand">
     <div>
       <div class="row"><label class="lab grow" for="kmIn">Afstand</label>
         <div class="quick row" role="group" aria-label="Snelkeuze afstand" style="gap:5px"><button data-km="3">3</button><button data-km="5">5</button><button data-km="10">10</button></div>
@@ -43,11 +46,15 @@
     </div>
     <div class="seg" role="group" aria-label="Soort route"><button id="mLoop">Rondje</button><button id="mAB">Van A naar B</button></div>
     <div><div class="ends sub" aria-hidden="true"><span>Afstand</span><span>Vorm</span></div><input id="bal" type="range" min="0" max="100" step="5" aria-label="Voorrang: links de afstand, rechts de vorm"></div>
-    <div class="field"><span class="lab">Plek</span><div class="seg" role="group" aria-label="Plek van de vorm"><button id="pAuto">Zoek zelf</button><button id="pPin">Zet vast</button></div></div>
+    </div>
+    <div class="tab" data-tab="start">
+    <div class="field plek"><span class="lab">Plek</span><div class="seg" role="group" aria-label="Plek van de vorm"><button id="pAuto">Zoek zelf</button><button id="pPin">Zet vast</button></div></div>
     <div id="pinRow" class="field" hidden><label class="lab" for="rot">Hoek</label><div class="with"><input id="rot" type="range" min="-180" max="180" step="1"><output id="rotOut" class="num" style="width:44px;text-align:right"></output></div></div>
-    <div class="field"><span class="lab">Start</span><div class="row"><span id="startTxt" class="sub grow">Vrij</span><button id="pick" aria-pressed="false">Kies start</button><button id="unpick" hidden>Loslaten</button></div></div>
+    <div class="field"><span class="lab">Start</span><div class="row"><span id="startTxt" class="sub grow">Vrij</span><button id="here" hidden>Mijn locatie</button><button id="pick" aria-pressed="false">Kies start</button><button id="unpick" hidden>Loslaten</button></div></div>
     <div class="field"><span class="lab">Langs</span><div class="row"><select id="park" class="grow" aria-label="Loop door een park"></select><button id="addVia" aria-pressed="false">Prik punt</button></div></div>
     <ul id="viaList" aria-label="Tussenpunten" hidden></ul>
+    </div>
+    <div class="tab" data-tab="wens">
     <details id="prefs"><summary>Voorkeuren<svg class="i" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></summary>
       <label class="opt"><input type="checkbox" id="oGreen"><span>Liever door groen<small data-note>Zoekt plekken met parken en bos volgens OpenStreetMap.</small></span></label>
       <label class="opt"><input type="checkbox" id="oRep" checked><span>Dubbel lopen ontmoedigen</span></label>
@@ -58,6 +65,7 @@
       <label class="opt"><input type="checkbox" id="oFree"><span>Elke draaihoek toestaan<small>Standaard blijft de vorm vrijwel rechtop.</small></span></label>
     </details>
     <div class="row" style="justify-content:space-between"><button class="link" id="infoBtn">Kaartinfo</button><button class="link" id="openMap">Kaartbestand openen</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+    </div>
   </div>
   <div class="go"><button id="go" class="primary">Zoek route</button><button id="surprise"><svg class="i" viewBox="0 0 20 20"><path d="M4 4h12v12H4z"/><circle cx="7.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="7.5" cy="12.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="12.5" r=".9" fill="currentColor"/></svg><span>Verras me</span></button><button id="stop" hidden>Stop</button></div>
 </aside>

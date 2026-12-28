@@ -28,7 +28,7 @@ async function openArea(a, o) {
   }
   keepRecent({ name: a.name, la: a.la, lo: a.lo }); S.zone = null; const n = m.net; if (o.zone && !a.home) S.zone = { x: (a.lo - n.lonC) * n.kx, y: (a.la - n.latC) * n.ky }; if (!S.bikeSet) S.prefs.bike = !a.home; useMap(m, true); showArea(a.name); if (o.then) o.then(); else if (!o.quiet) { if (S.shape) search(true); } return true;
 }
-const showArea = name => { $('areaTxt').textContent = name; };
+const showArea = name => { $('areaTxt').textContent = $('areaNm').textContent = name; $('area').setAttribute('aria-label', 'Gebied: ' + name + '. Ander gebied kiezen'); };
 /* Zoeken op plaats, wijk of park */
 const KINDS = ['stad', 'plaats', 'dorp', 'wijk', 'buurtschap', 'buurt', 'park'], plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^['’`]s[- ]/, 's ').replace(/[^a-z0-9]+/g, ' ').trim();
 async function loadPlaces() { if (places) return places; const b = await getFile('plaatsen.json'); places = JSON.parse(new TextDecoder().decode(b)).map(q => ({ name: q[0], ctx: q[1], la: q[2], lo: q[3], k: q[4], p: plain(q[0]) })); return places; }
@@ -44,6 +44,6 @@ function openAreas() { stopIntro(); $('areaIn').value = ''; listAreas(); $('dAre
 /* Kaart bij jou in de buurt ophalen; daarna gaat het verder met then(positie op de nieuwe kaart) */
 async function areaHere(c, then, fail) { try { await loadPlaces(); } catch (_) {} const a = { name: nearPlace(c.latitude, c.longitude), la: Math.round(c.latitude * 200) / 200, lo: Math.round(c.longitude * 200) / 200 }; if (!await openArea(a, { quiet: true, then: () => then(toXY(c)) })) fail(); }
 if (WEB) {
-  $('areaRow').hidden = false; $('area').onclick = openAreas; $('areaIn').oninput = listAreas; $('areaIn').onkeydown = e => { if (e.key === 'Enter') { const b = $('areaList').querySelector('button'); if (b && $('areaIn').value.trim()) b.click(); } };
+  $('areaRow').hidden = false; $('here').hidden = false; $('here').onclick = () => { stopIntro(); roomy(); startHere(); }; $('area').onclick = openAreas; $('areaIn').oninput = listAreas; $('areaIn').onkeydown = e => { if (e.key === 'Enter') { const b = $('areaList').querySelector('button'); if (b && $('areaIn').value.trim()) b.click(); } };
   $('areaMe').onclick = () => { $('dArea').close(); locate(p => { S.zone = null; startFrom(p); }, 1500); };
 }

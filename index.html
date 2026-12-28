@@ -33,9 +33,10 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 [hidden]{display:none!important}
 #app{display:flex;height:100vh;height:100dvh}
 #panel{width:var(--w);flex:none;display:flex;flex-direction:column;border-right:1px solid var(--ink);background:var(--paper);position:relative;z-index:5}
-.brand{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 4px}
+.brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 16px 4px}
 .brand>svg{height:38px;width:auto;display:block}
-#panelToggle{display:none}
+#tabs{display:none}
+.tab{display:contents}.tab>*{flex-shrink:0}
 #mine{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 9px}
 #mine svg{width:16px;height:16px}#mineN:empty{display:none}
 #tools>*{flex-shrink:0}
@@ -153,7 +154,7 @@ details[open] summary svg{transform:rotate(180deg)}
 #attr{background:rgba(245,243,236,.85);padding:1px 5px;border-radius:2px}
 #attr a{color:inherit}
 dialog{border:1px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);padding:20px 22px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto}
-#areaRow{display:flex;align-items:center;gap:10px;padding:2px 16px 8px}#areaRow button{min-height:36px}#areaRow[hidden]{display:none}#areaRow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#areaRow{display:flex;align-items:center;gap:10px;flex:1 0 100%;padding:8px 0 4px}#areaRow button{min-height:36px}#area .an{display:none}#areaRow[hidden]{display:none}#areaRow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #areaIn{width:100%;height:46px;font:inherit;font-size:16px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);padding:0 12px;margin:6px 0 4px;-webkit-appearance:none;appearance:none}#dArea .lab{display:block;margin-top:14px}
 #areaList{list-style:none;margin:4px 0 12px;padding:0}#areaList li{border-top:1px solid #D5D4CB}#areaList li:last-child{border-bottom:1px solid #D5D4CB}#areaList button{width:100%;min-height:50px;border:0;border-radius:0;background:none;text-align:left;padding:7px 4px;display:flex;flex-direction:column;gap:1px}#areaList small{color:var(--soft);font-size:13px;font-weight:400}
 dialog.wide{width:min(780px,calc(100vw - 32px))}
@@ -198,12 +199,21 @@ dialog .row{flex-wrap:wrap;margin-top:6px}
 @media (max-height:760px) and (min-width:761px){#tools{gap:8px}.brand{padding-top:6px}.brand>svg{height:32px}.pad canvas{aspect-ratio:8/4.4}.ex svg{height:24px}.go{padding:8px 16px}}
 @media (max-width:760px){
   #app{flex-direction:column-reverse}
-  #panel{width:100%;border-right:0;border-top:1px solid var(--ink);max-height:47dvh}
+  #panel{width:100%;border-right:0;border-top:1px solid var(--ink);max-height:66dvh}
+  #tabs{display:grid;grid-template-columns:1fr 1.05fr 1.35fr 1.15fr;border-top:1px solid var(--ink)}
+  #tabs button{border:0;border-right:1px solid var(--line);border-radius:0;background:none;min-width:0;min-height:52px;padding:6px 7px 7px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}
+  #tabs button:last-child{border-right:0}#tabs b,#tabs small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}#tabs b{font-size:13.5px}#tabs small{font-size:12px;color:var(--soft)}
+  #tabs button[aria-expanded=true]{background:var(--ink);color:var(--paper)}#tabs button[aria-expanded=true] small{color:#C9CDC8}
+  #tools{padding:12px 14px 14px;gap:14px;border-top:1px solid var(--ink)}#tools>.tab{display:none}#tools>.tab.on{display:flex;flex-direction:column;gap:14px}
+  .tab[data-tab=vorm] .ex{order:-1}.pad canvas{aspect-ratio:8/4.5}.bar button{min-height:42px}
+  .tab[data-tab=start] .plek,.tab[data-tab=start] #pinRow{order:3}.tab[data-tab=start] .field{display:block}.tab[data-tab=start] .field>.lab{display:block;margin-bottom:5px}
+  .tab[data-tab=start] .row{flex-wrap:wrap}#startTxt{flex:1 0 100%!important;font-size:14px}#here,#pick,#unpick{flex:1;white-space:nowrap}#tools .row button{min-height:44px}
+  #viaList{margin-left:0!important;padding-left:0}
+  #panel:not(.shut)~#stage :is(#full,#center){display:none}
+  #prefs{border:0;padding:0;margin:0}#prefs summary{display:none}#prefs .opt{padding:9px 0}#prefs .opt:first-of-type{padding-top:0}
+  #panel:not(.shut)~#stage #sheet{display:block}#panel:not(.shut)~#stage :is(#acts,#alts,#facts dl){display:none}#panel:not(.shut)~#stage #facts{display:flex;align-items:baseline;justify-content:space-between;gap:12px}#panel:not(.shut)~#stage #km{font-size:22px}
   #panel.shut #tools{display:none}
-  #panelToggle{display:flex;align-items:center;gap:6px;min-height:40px}
-  #panelToggle svg{transition:transform .15s}#panel.shut #panelToggle svg{transform:rotate(180deg)}
-  #areaRow{padding:0 14px 7px}#areaRow button{min-height:40px}
-  .brand{padding:6px 14px;gap:6px}.brand>svg{height:28px;margin-right:auto}#mine{min-height:40px}#mine span{display:none}#panelToggle span{font-size:13px}
+  .brand{flex-wrap:nowrap;padding:6px 14px;gap:6px}#areaRow{flex:0 1 auto;min-width:0;padding:0}#areaRow .lab,#areaRow b,#area .ag{display:none}#area{min-width:0;max-width:46vw;padding:0 10px}#areaRow #area{min-height:40px}#area .an{display:flex;align-items:center;gap:5px;min-width:0}#area .an svg{width:17px;height:17px;flex:none}#areaNm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.brand>svg{height:28px;margin-right:auto}#mine{min-height:40px}#mine span{display:none}
   #savedList li{grid-template-columns:auto minmax(0,1fr)}#savedList .btns{grid-column:1/-1}#savedList .btns button{min-height:40px}#savedList .btns .open2{flex:1}
   dialog{padding:16px 14px}
   .go{padding:8px 14px}
@@ -268,6 +278,7 @@ body.nav #panel,body.nav #top,body.nav #bottom,body.nav #mapTools{display:none}
 #dRun details{margin:14px 0 12px}
 kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;border-radius:3px;padding:2px 5px;opacity:.8}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:350px){#tabs{grid-template-columns:.8fr 1.05fr 1.45fr 1.3fr}#tabs button{padding:6px 5px}#tabs b{font-size:12px;letter-spacing:-.01em}#tabs small{font-size:11px}#panel.shut~#stage #sheet{display:block}#acts{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -276,10 +287,11 @@ kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;bo
   <div class="brand">
     <svg viewBox="0 0 172 42" role="img" aria-label="RouteArt"><path d="M6 33V5h11.5a7.8 7.8 0 0 1 0 15.6H6.5L20 33q2.5 5 9 5H166" fill="none" stroke="#EF4823" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="166" cy="38" r="3.6" fill="#162226"/><text x="29" y="31" font-family="'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-weight="700" font-size="32" letter-spacing="-.8" textLength="126" lengthAdjust="spacingAndGlyphs" fill="#162226">outeArt</text></svg>
     <button id="mine" aria-haspopup="dialog"><svg class="i" viewBox="0 0 20 20"><path d="M5 3h10v14l-5-4-5 4z"/></svg><span>Mijn routes</span><b id="mineN" class="num"></b></button>
-    <button id="panelToggle" aria-expanded="true" aria-controls="tools"><span>Bediening</span><svg class="i" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+    <div id="areaRow" hidden><span class="lab">Gebied</span><b id="areaTxt">Groningen</b><button id="area" aria-haspopup="dialog"><span class="ag">Ander gebied</span><span class="an"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s-5.5-5.3-5.5-9.5a5.5 5.5 0 0 1 11 0C15.5 12.7 10 18 10 18z"/><circle cx="10" cy="8.5" r="1.8"/></svg><span id="areaNm">Groningen</span></span></button></div>
   </div>
-  <div id="areaRow" hidden><span class="lab">Gebied</span><b id="areaTxt">Groningen</b><button id="area" aria-haspopup="dialog">Ander gebied</button></div>
+  <div id="tabs" role="group" aria-label="Instellingen voor je route"><button data-tab="vorm" aria-controls="tools" aria-expanded="false"><b>Vorm</b><small id="tbV"></small></button><button data-tab="afstand" aria-controls="tools" aria-expanded="false"><b>Afstand</b><small id="tbA" class="num"></small></button><button data-tab="start" aria-controls="tools" aria-expanded="false"><b>Start en park</b><small id="tbS"></small></button><button data-tab="wens" aria-controls="tools" aria-expanded="false"><b>Voorkeuren</b><small id="tbW"></small></button></div>
   <div id="tools">
+    <div class="tab" data-tab="vorm">
     <div class="padhold">
       <div class="pad">
         <canvas id="pad" width="640" height="400" role="img" aria-label="Tekenvlak. Teken één doorlopende lijn met muis, pen of vinger."></canvas>
@@ -295,6 +307,8 @@ kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;bo
     </div>
     <div id="padMsg" role="alert" hidden></div>
     <div class="ex" id="examples" role="group" aria-label="Voorbeeldvormen"></div>
+    </div>
+    <div class="tab" data-tab="afstand">
     <div>
       <div class="row"><label class="lab grow" for="kmIn">Afstand</label>
         <div class="quick row" role="group" aria-label="Snelkeuze afstand" style="gap:5px"><button data-km="3">3</button><button data-km="5">5</button><button data-km="10">10</button></div>
@@ -303,11 +317,15 @@ kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;bo
     </div>
     <div class="seg" role="group" aria-label="Soort route"><button id="mLoop">Rondje</button><button id="mAB">Van A naar B</button></div>
     <div><div class="ends sub" aria-hidden="true"><span>Afstand</span><span>Vorm</span></div><input id="bal" type="range" min="0" max="100" step="5" aria-label="Voorrang: links de afstand, rechts de vorm"></div>
-    <div class="field"><span class="lab">Plek</span><div class="seg" role="group" aria-label="Plek van de vorm"><button id="pAuto">Zoek zelf</button><button id="pPin">Zet vast</button></div></div>
+    </div>
+    <div class="tab" data-tab="start">
+    <div class="field plek"><span class="lab">Plek</span><div class="seg" role="group" aria-label="Plek van de vorm"><button id="pAuto">Zoek zelf</button><button id="pPin">Zet vast</button></div></div>
     <div id="pinRow" class="field" hidden><label class="lab" for="rot">Hoek</label><div class="with"><input id="rot" type="range" min="-180" max="180" step="1"><output id="rotOut" class="num" style="width:44px;text-align:right"></output></div></div>
-    <div class="field"><span class="lab">Start</span><div class="row"><span id="startTxt" class="sub grow">Vrij</span><button id="pick" aria-pressed="false">Kies start</button><button id="unpick" hidden>Loslaten</button></div></div>
+    <div class="field"><span class="lab">Start</span><div class="row"><span id="startTxt" class="sub grow">Vrij</span><button id="here" hidden>Mijn locatie</button><button id="pick" aria-pressed="false">Kies start</button><button id="unpick" hidden>Loslaten</button></div></div>
     <div class="field"><span class="lab">Langs</span><div class="row"><select id="park" class="grow" aria-label="Loop door een park"></select><button id="addVia" aria-pressed="false">Prik punt</button></div></div>
     <ul id="viaList" aria-label="Tussenpunten" hidden></ul>
+    </div>
+    <div class="tab" data-tab="wens">
     <details id="prefs"><summary>Voorkeuren<svg class="i" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></summary>
       <label class="opt"><input type="checkbox" id="oGreen"><span>Liever door groen<small data-note>Zoekt plekken met parken en bos volgens OpenStreetMap.</small></span></label>
       <label class="opt"><input type="checkbox" id="oRep" checked><span>Dubbel lopen ontmoedigen</span></label>
@@ -318,6 +336,7 @@ kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;bo
       <label class="opt"><input type="checkbox" id="oFree"><span>Elke draaihoek toestaan<small>Standaard blijft de vorm vrijwel rechtop.</small></span></label>
     </details>
     <div class="row" style="justify-content:space-between"><button class="link" id="infoBtn">Kaartinfo</button><button class="link" id="openMap">Kaartbestand openen</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+    </div>
   </div>
   <div class="go"><button id="go" class="primary">Zoek route</button><button id="surprise"><svg class="i" viewBox="0 0 20 20"><path d="M4 4h12v12H4z"/><circle cx="7.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="7.5" cy="12.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="12.5" r=".9" fill="currentColor"/></svg><span>Verras me</span></button><button id="stop" hidden>Stop</button></div>
 </aside>
@@ -2536,12 +2555,18 @@ function syncControls() {
   if (document.activeElement !== $('kmIn')) $('kmIn').value = nl(S.km, 1); $('kmRange').value = S.km; $('kmRange').setAttribute('aria-valuetext', nl(S.km, 1) + ' kilometer');
   document.querySelectorAll('[data-km]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.km === S.km)); $('mLoop').setAttribute('aria-pressed', S.mode === 'loop'); $('mAB').setAttribute('aria-pressed', S.mode === 'ab'); $('bal').value = S.balance * 100;
   $('pAuto').setAttribute('aria-pressed', !S.pin); $('pPin').setAttribute('aria-pressed', !!S.pin); $('pinRow').hidden = !S.pin; if (S.pin) { const d = Math.round(-S.pin.rot * 180 / Math.PI); $('rot').value = d; $('rotOut').textContent = nl(d, 0).replace('-', '−') + '°'; }
-  renderVia(); $('startTxt').textContent = S.start ? wayName(S.start) : 'Vrij'; $('startTxt').title = S.start ? pickText(S.start) : ''; $('unpick').hidden = !S.start; $('pick').textContent = S.start ? 'Wijzig' : 'Kies start';
+  renderVia(); $('startTxt').textContent = S.start ? wayName(S.start) : 'Vrij'; $('startTxt').title = S.start ? pickText(S.start) : ''; $('unpick').hidden = !S.start; $('pick').textContent = S.start ? 'Wijzig' : phone.matches ? 'Kies op kaart' : 'Kies start';
   $('undo').disabled = S.hi <= 0; $('redo').disabled = S.hi >= S.hist.length - 1; $('clear').disabled = !S.shape; $('points').disabled = !S.shape; $('points').setAttribute('aria-pressed', editing);
   document.querySelectorAll('#examples button').forEach(b => b.setAttribute('aria-pressed', !!S.shape && S.shape.id === b.dataset.id));
   for (const [id, k, has, why] of [['oGreen', 'preferGreen', !!net.green, 'Deze kaart bevat geen parken of bos.'], ['oRep', 'avoidRepeat', true], ['oCross', 'avoidCrossings', net.has.crossings, 'Deze kaart bevat geen oversteekpunten bij grotere wegen.'], ['oSteps', 'noSteps', net.has.steps, 'Deze kaart bevat geen trappen.'], ['oBike', 'bike', net.has.bike, 'Deze kaart bevat geen fietspaden zonder stoep.'], ['oFoot', 'footOnly', net.has.footOnly, 'Deze kaart bevat geen afzonderlijke voetpaden.']]) {
     const i = $(id), l = i.closest('label'), n = l.querySelector('[data-note]'); if (n && !n.dataset.txt) n.dataset.txt = n.textContent || ' '; i.disabled = !has; if (!has) S.prefs[k] = false; i.checked = S.prefs[k]; l.classList.toggle('off', !has); if (n) { n.textContent = has ? n.dataset.txt : why; n.hidden = has && !n.dataset.txt.trim(); } }
-  $('oFree').checked = S.free;
+  $('oFree').checked = S.free; tabInfo();
+}
+/* Wat er nu gekozen is, in het klein onder elke knop */
+function tabInfo() {
+  $('tbV').textContent = S.shape ? S.shape.name : 'Teken of kies'; $('tbA').textContent = nl(S.km, 1).replace(/,0$/, '') + ' km' + (S.mode === 'ab' ? ', A naar B' : ' rondje');
+  const v = S.via.length, s = [S.start && 'Start gekozen', v && (v === 1 ? S.via[0].name : v + ' plekken')].filter(Boolean); $('tbS').textContent = s.length > 1 ? 'Start en ' + (v === 1 ? '1 plek' : v + ' plekken') : s[0] || (S.pin ? 'Plek vast' : 'Vrij');
+  $('tbW').textContent = S.prefs.preferGreen ? 'Door groen' : [S.prefs.avoidRepeat, S.prefs.avoidCrossings, S.prefs.noSteps, S.prefs.footOnly, S.prefs.bike, S.free].filter(Boolean).length + ' aan';
 }
 for (const s of RouteShapes.slice(0, 5)) { const b = document.createElement('button'), v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); v.setAttribute('viewBox', '-4 -2 108 104'); v.setAttribute('aria-hidden', 'true'); p.setAttribute('d', 'M' + s.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z'); v.append(p); b.append(v, s.name === 'Bliksemschicht' ? 'Bliksem' : s.name); b.dataset.id = s.id; b.title = s.name; b.setAttribute('aria-label', s.name); b.onclick = () => { stopIntro(); setShape(example(s.id)); }; $('examples').append(b); }
 { const b = document.createElement('button'), v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); v.setAttribute('viewBox', '0 0 100 100'); v.setAttribute('aria-hidden', 'true'); p.setAttribute('d', 'M50 18V82M18 50H82'); v.append(p); b.append(v, 'Meer'); b.id = 'more'; b.title = 'Meer vormen, letters en cijfers'; b.setAttribute('aria-label', b.title); b.onclick = openShapes; $('examples').append(b); }
@@ -2581,8 +2606,12 @@ $('zin').onclick = () => { stopIntro(); userMoved = true; zoomAt(W / 2, H / 2, 1
 $('center').onclick = () => { stopIntro(); const r = cur(); userMoved = false; fitTo(r ? r.box : cityBox(), true); };
 $('full').onclick = () => { stopIntro(); if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => note('Volledig scherm is hier niet toegestaan.')); };
 document.addEventListener('fullscreenchange', () => { $('full').setAttribute('aria-label', document.fullscreenElement ? 'Volledig scherm verlaten' : 'Volledig scherm'); });
-const shutPanel = s => { $('panel').classList.toggle('shut', s); $('panelToggle').setAttribute('aria-expanded', !s); }, roomy = () => { if (innerWidth <= 760) shutPanel(true); }; // op een telefoon: kaart vrij tijdens zoeken en prikken
-$('panelToggle').onclick = () => shutPanel(!$('panel').classList.contains('shut'));
+/* Telefoon: vier vaste knoppen onder de kaart, elk met een eigen paneel. Dezelfde knop nog eens sluit het. */
+const phone = matchMedia('(max-width:760px)'), tabBtns = [...document.querySelectorAll('#tabs button')]; let tabOn = 'vorm';
+const shutPanel = s => { $('panel').classList.toggle('shut', s); for (const b of tabBtns) b.setAttribute('aria-expanded', !s && b.dataset.tab === tabOn); }, roomy = () => { if (phone.matches) shutPanel(true); }; // kaart vrij tijdens zoeken en prikken
+function openTab(t) { tabOn = t; document.querySelectorAll('#tools>.tab').forEach(e => e.classList.toggle('on', e.dataset.tab === t)); shutPanel(false); $('tools').scrollTop = 0; if (t === 'vorm') drawPad(); }
+for (const b of tabBtns) b.onclick = () => { stopIntro(); const same = b.getAttribute('aria-expanded') === 'true'; if (same) shutPanel(true); else openTab(b.dataset.tab); };
+{ const fit = () => { if (phone.matches) { $('prefs').open = true; openTab(tabOn); shutPanel(true); } else { $('panel').classList.remove('shut'); $('prefs').open = false; } }; fit(); phone.addEventListener('change', fit); }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 $('scoreInfo').onclick = () => { stopIntro(); const r = cur(); $('dsNow').textContent = r ? 'Deze route: gemiddeld ' + mTxt(r.meters) + ' naast de schets, ' + nl(r.err * 100, 1) + '% van de diagonaal. Dat geeft ' + r.score + ' punten.' : ''; $('dScore').showModal(); };
@@ -2635,7 +2664,7 @@ async function openArea(a, o) {
   }
   keepRecent({ name: a.name, la: a.la, lo: a.lo }); S.zone = null; const n = m.net; if (o.zone && !a.home) S.zone = { x: (a.lo - n.lonC) * n.kx, y: (a.la - n.latC) * n.ky }; if (!S.bikeSet) S.prefs.bike = !a.home; useMap(m, true); showArea(a.name); if (o.then) o.then(); else if (!o.quiet) { if (S.shape) search(true); } return true;
 }
-const showArea = name => { $('areaTxt').textContent = name; };
+const showArea = name => { $('areaTxt').textContent = $('areaNm').textContent = name; $('area').setAttribute('aria-label', 'Gebied: ' + name + '. Ander gebied kiezen'); };
 /* Zoeken op plaats, wijk of park */
 const KINDS = ['stad', 'plaats', 'dorp', 'wijk', 'buurtschap', 'buurt', 'park'], plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^['’`]s[- ]/, 's ').replace(/[^a-z0-9]+/g, ' ').trim();
 async function loadPlaces() { if (places) return places; const b = await getFile('plaatsen.json'); places = JSON.parse(new TextDecoder().decode(b)).map(q => ({ name: q[0], ctx: q[1], la: q[2], lo: q[3], k: q[4], p: plain(q[0]) })); return places; }
@@ -2651,7 +2680,7 @@ function openAreas() { stopIntro(); $('areaIn').value = ''; listAreas(); $('dAre
 /* Kaart bij jou in de buurt ophalen; daarna gaat het verder met then(positie op de nieuwe kaart) */
 async function areaHere(c, then, fail) { try { await loadPlaces(); } catch (_) {} const a = { name: nearPlace(c.latitude, c.longitude), la: Math.round(c.latitude * 200) / 200, lo: Math.round(c.longitude * 200) / 200 }; if (!await openArea(a, { quiet: true, then: () => then(toXY(c)) })) fail(); }
 if (WEB) {
-  $('areaRow').hidden = false; $('area').onclick = openAreas; $('areaIn').oninput = listAreas; $('areaIn').onkeydown = e => { if (e.key === 'Enter') { const b = $('areaList').querySelector('button'); if (b && $('areaIn').value.trim()) b.click(); } };
+  $('areaRow').hidden = false; $('here').hidden = false; $('here').onclick = () => { stopIntro(); roomy(); startHere(); }; $('area').onclick = openAreas; $('areaIn').oninput = listAreas; $('areaIn').onkeydown = e => { if (e.key === 'Enter') { const b = $('areaList').querySelector('button'); if (b && $('areaIn').value.trim()) b.click(); } };
   $('areaMe').onclick = () => { $('dArea').close(); locate(p => { S.zone = null; startFrom(p); }, 1500); };
 }
 

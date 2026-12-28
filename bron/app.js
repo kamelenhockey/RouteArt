@@ -617,12 +617,18 @@ function syncControls() {
   if (document.activeElement !== $('kmIn')) $('kmIn').value = nl(S.km, 1); $('kmRange').value = S.km; $('kmRange').setAttribute('aria-valuetext', nl(S.km, 1) + ' kilometer');
   document.querySelectorAll('[data-km]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.km === S.km)); $('mLoop').setAttribute('aria-pressed', S.mode === 'loop'); $('mAB').setAttribute('aria-pressed', S.mode === 'ab'); $('bal').value = S.balance * 100;
   $('pAuto').setAttribute('aria-pressed', !S.pin); $('pPin').setAttribute('aria-pressed', !!S.pin); $('pinRow').hidden = !S.pin; if (S.pin) { const d = Math.round(-S.pin.rot * 180 / Math.PI); $('rot').value = d; $('rotOut').textContent = nl(d, 0).replace('-', '−') + '°'; }
-  renderVia(); $('startTxt').textContent = S.start ? wayName(S.start) : 'Vrij'; $('startTxt').title = S.start ? pickText(S.start) : ''; $('unpick').hidden = !S.start; $('pick').textContent = S.start ? 'Wijzig' : 'Kies start';
+  renderVia(); $('startTxt').textContent = S.start ? wayName(S.start) : 'Vrij'; $('startTxt').title = S.start ? pickText(S.start) : ''; $('unpick').hidden = !S.start; $('pick').textContent = S.start ? 'Wijzig' : phone.matches ? 'Kies op kaart' : 'Kies start';
   $('undo').disabled = S.hi <= 0; $('redo').disabled = S.hi >= S.hist.length - 1; $('clear').disabled = !S.shape; $('points').disabled = !S.shape; $('points').setAttribute('aria-pressed', editing);
   document.querySelectorAll('#examples button').forEach(b => b.setAttribute('aria-pressed', !!S.shape && S.shape.id === b.dataset.id));
   for (const [id, k, has, why] of [['oGreen', 'preferGreen', !!net.green, 'Deze kaart bevat geen parken of bos.'], ['oRep', 'avoidRepeat', true], ['oCross', 'avoidCrossings', net.has.crossings, 'Deze kaart bevat geen oversteekpunten bij grotere wegen.'], ['oSteps', 'noSteps', net.has.steps, 'Deze kaart bevat geen trappen.'], ['oBike', 'bike', net.has.bike, 'Deze kaart bevat geen fietspaden zonder stoep.'], ['oFoot', 'footOnly', net.has.footOnly, 'Deze kaart bevat geen afzonderlijke voetpaden.']]) {
     const i = $(id), l = i.closest('label'), n = l.querySelector('[data-note]'); if (n && !n.dataset.txt) n.dataset.txt = n.textContent || ' '; i.disabled = !has; if (!has) S.prefs[k] = false; i.checked = S.prefs[k]; l.classList.toggle('off', !has); if (n) { n.textContent = has ? n.dataset.txt : why; n.hidden = has && !n.dataset.txt.trim(); } }
-  $('oFree').checked = S.free;
+  $('oFree').checked = S.free; tabInfo();
+}
+/* Wat er nu gekozen is, in het klein onder elke knop */
+function tabInfo() {
+  $('tbV').textContent = S.shape ? S.shape.name : 'Teken of kies'; $('tbA').textContent = nl(S.km, 1).replace(/,0$/, '') + ' km' + (S.mode === 'ab' ? ', A naar B' : ' rondje');
+  const v = S.via.length, s = [S.start && 'Start gekozen', v && (v === 1 ? S.via[0].name : v + ' plekken')].filter(Boolean); $('tbS').textContent = s.length > 1 ? 'Start en ' + (v === 1 ? '1 plek' : v + ' plekken') : s[0] || (S.pin ? 'Plek vast' : 'Vrij');
+  $('tbW').textContent = S.prefs.preferGreen ? 'Door groen' : [S.prefs.avoidRepeat, S.prefs.avoidCrossings, S.prefs.noSteps, S.prefs.footOnly, S.prefs.bike, S.free].filter(Boolean).length + ' aan';
 }
 for (const s of RouteShapes.slice(0, 5)) { const b = document.createElement('button'), v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); v.setAttribute('viewBox', '-4 -2 108 104'); v.setAttribute('aria-hidden', 'true'); p.setAttribute('d', 'M' + s.pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z'); v.append(p); b.append(v, s.name === 'Bliksemschicht' ? 'Bliksem' : s.name); b.dataset.id = s.id; b.title = s.name; b.setAttribute('aria-label', s.name); b.onclick = () => { stopIntro(); setShape(example(s.id)); }; $('examples').append(b); }
 { const b = document.createElement('button'), v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); v.setAttribute('viewBox', '0 0 100 100'); v.setAttribute('aria-hidden', 'true'); p.setAttribute('d', 'M50 18V82M18 50H82'); v.append(p); b.append(v, 'Meer'); b.id = 'more'; b.title = 'Meer vormen, letters en cijfers'; b.setAttribute('aria-label', b.title); b.onclick = openShapes; $('examples').append(b); }
@@ -662,8 +668,12 @@ $('zin').onclick = () => { stopIntro(); userMoved = true; zoomAt(W / 2, H / 2, 1
 $('center').onclick = () => { stopIntro(); const r = cur(); userMoved = false; fitTo(r ? r.box : cityBox(), true); };
 $('full').onclick = () => { stopIntro(); if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => note('Volledig scherm is hier niet toegestaan.')); };
 document.addEventListener('fullscreenchange', () => { $('full').setAttribute('aria-label', document.fullscreenElement ? 'Volledig scherm verlaten' : 'Volledig scherm'); });
-const shutPanel = s => { $('panel').classList.toggle('shut', s); $('panelToggle').setAttribute('aria-expanded', !s); }, roomy = () => { if (innerWidth <= 760) shutPanel(true); }; // op een telefoon: kaart vrij tijdens zoeken en prikken
-$('panelToggle').onclick = () => shutPanel(!$('panel').classList.contains('shut'));
+/* Telefoon: vier vaste knoppen onder de kaart, elk met een eigen paneel. Dezelfde knop nog eens sluit het. */
+const phone = matchMedia('(max-width:760px)'), tabBtns = [...document.querySelectorAll('#tabs button')]; let tabOn = 'vorm';
+const shutPanel = s => { $('panel').classList.toggle('shut', s); for (const b of tabBtns) b.setAttribute('aria-expanded', !s && b.dataset.tab === tabOn); }, roomy = () => { if (phone.matches) shutPanel(true); }; // kaart vrij tijdens zoeken en prikken
+function openTab(t) { tabOn = t; document.querySelectorAll('#tools>.tab').forEach(e => e.classList.toggle('on', e.dataset.tab === t)); shutPanel(false); $('tools').scrollTop = 0; if (t === 'vorm') drawPad(); }
+for (const b of tabBtns) b.onclick = () => { stopIntro(); const same = b.getAttribute('aria-expanded') === 'true'; if (same) shutPanel(true); else openTab(b.dataset.tab); };
+{ const fit = () => { if (phone.matches) { $('prefs').open = true; openTab(tabOn); shutPanel(true); } else { $('panel').classList.remove('shut'); $('prefs').open = false; } }; fit(); phone.addEventListener('change', fit); }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 $('scoreInfo').onclick = () => { stopIntro(); const r = cur(); $('dsNow').textContent = r ? 'Deze route: gemiddeld ' + mTxt(r.meters) + ' naast de schets, ' + nl(r.err * 100, 1) + '% van de diagonaal. Dat geeft ' + r.score + ' punten.' : ''; $('dScore').showModal(); };

@@ -29,10 +29,10 @@ const MapCodec = (() => {
   }
   /* Voegt losse stukken samen tot een kaart. Knopen op de rand komen in beide stukken voor en worden weer een knoop. */
   function merge(T, box) {
-    let n = 0; for (const t of T) n += t.lat.length; const lat = new Float64Array(n), lon = new Float64Array(n), ids = new Float64Array(n), edge = new Map(), nodeTags = new Map(), ways = [], bg = [], places = [], parks = []; let k = 0;
+    let n = 0; for (const t of T) n += t.lat.length; const lat = new Float64Array(n), lon = new Float64Array(n), ids = new Float64Array(n), edge = new Map(), used = new Set(), nodeTags = new Map(), ways = [], bg = [], places = [], parks = []; let k = 0;
     for (const t of T) {
       const g = new Int32Array(t.lat.length), sh = new Set(t.shared);
-      for (let i = 0; i < g.length; i++) { const key = t.lat[i] * 1e8 + t.lon[i]; if (sh.has(i)) { const e = edge.get(key); if (e !== undefined) { g[i] = e; continue; } edge.set(key, k); } ids[k] = key; lat[k] = t.lat[i] / 1e6; lon[k] = t.lon[i] / 1e6; g[i] = k++; }
+      for (let i = 0; i < g.length; i++) { const key = t.lat[i] * 1e8 + t.lon[i]; if (sh.has(i)) { const e = edge.get(key); if (e !== undefined) { g[i] = e; continue; } edge.set(key, k); } let id = key; if (used.has(id)) { id = -key; while (used.has(id)) id -= 5e14; } used.add(id); ids[k] = id; lat[k] = t.lat[i] / 1e6; lon[k] = t.lon[i] / 1e6; g[i] = k++; }
       t.tagN.forEach((i, q) => nodeTags.set(g[i], t.nt[t.tagT[q]]));
       t.refs.forEach((r, w) => { const tags = Object.assign({}, t.tags[t.wt[w]]); if (t.wn[w]) tags.name = t.names[t.wn[w] - 1]; ways.push({ id: ways.length + 1, refs: r.map(i => g[i]), tags }); });
       for (const [name, i] of t.parks) parks.push([name, bg.length + i]); bg.push(...t.bg); places.push(...t.places);

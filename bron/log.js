@@ -3,8 +3,8 @@ const RunLog = (() => {
 'use strict';
 const num = v => typeof v === 'number' && Number.isFinite(v), GAP = 12, CHUNK = 120;
 function create(old) {
-  const S = { rm: 0, am: 8, m: 0, mv: 0, still: 0, filled: 0, filledS: 0, t0: 0, tl: 0, splits: [], alt: [] };
-  if (old && ['rm', 'am', 'm', 'mv', 'still', 'filled', 'filledS', 't0', 'tl'].every(k => num(old[k]) && old[k] >= 0) && Array.isArray(old.splits) && old.splits.every(num) && Array.isArray(old.alt) && old.alt.every(q => Array.isArray(q) && q.length === 3 && q.every(num))) Object.assign(S, old, { splits: old.splits.slice(), alt: old.alt.map(q => q.slice()) });
+  const S = { fl: 0, rm: 0, am: 8, m: 0, mv: 0, still: 0, filled: 0, filledS: 0, t0: 0, tl: 0, splits: [], alt: [] };
+  if (old && ['fl', 'rm', 'am', 'm', 'mv', 'still', 'filled', 'filledS', 't0', 'tl'].every(k => num(old[k]) && old[k] >= 0) && Array.isArray(old.splits) && old.splits.every(num) && Array.isArray(old.alt) && old.alt.every(q => Array.isArray(q) && q.length === 3 && q.every(num))) Object.assign(S, old, { splits: old.splits.slice(), alt: old.alt.map(q => q.slice()) });
   let sp = null, k = null, run = null, slowT = 0, slowG = 0, bucket = null, shown = S.m;
   // Kalmanfilter met vaste snelheid: haalt het zenuwachtige springen van gps uit de lijn, anders loop je op papier te ver
   const smooth = (f, dt) => {
@@ -14,8 +14,10 @@ function create(old) {
     const px = k.x + k.vx * dt, py = k.y + k.vy * dt, ex = f.x - px, ey = f.y - py, x = px + g * ex, y = py + g * ey, d = Math.hypot(x - k.x, y - k.y);
     k = { x, y, vx: k.vx + h * ex, vy: k.vy + h * ey, a: (1 - g) * a, b: (1 - g) * b, c: c - h * b }; return d;
   };
+  // Zonder route: de snelheid die de telefoon zelf meet (doppler) is rustiger dan het verschil tussen punten, dat door gps-ruis altijd iets te lang uitvalt.
+  const own = c => c.vt > 0.8 * c.t && Math.abs(c.v - c.g) <= 0.16 * c.g + 10 ? 0.8 * c.v + 0.2 * c.g : c.g;
   // Op de route is de afstand langs de straat nauwkeuriger dan losse gps-punten. Verschillen ze te veel, dan telt de gps.
-  const best = c => { const r = c.p1 - c.p0, over = c.g - r; return c.on && over <= 0.3 * c.g + 8 + (c.acc || 0) && -over <= 0.13 * c.g + 8 ? Math.max(0, r) : c.g; };
+  const best = c => { const r = c.p1 - c.p0, over = c.g - r; return c.on && over <= 0.3 * c.g + 8 + (c.acc || 0) && -over <= 0.13 * c.g + 8 ? Math.max(0, r) : own(c); };
   const close = () => { if (run) { const b = best(run); S.m += b; if (run.on && b === Math.max(0, run.p1 - run.p0)) S.rm += b; } run = null; };
   const total = () => shown = Math.max(shown, S.m + (run ? best(run) : 0));
   let m0 = S.m, v0 = S.mv; // tijd op de hele kilometer, ook als die midden in een stuk zonder gps ligt
@@ -31,18 +33,18 @@ function create(old) {
       const dt = f.t - S.tl; if (dt <= 0) return []; S.tl = f.t;
       if (dt > GAP) { // scherm op slot of geen signaal: vul aan langs de route, anders in een rechte lijn
         close(); if (slowT) { S.still += slowT; slowT = slowG = 0; } const line = L.xy ? Math.hypot(f.x - L.xy[0], f.y - L.xy[1]) : 0, way = u && num(u.gapM) && u.gapM >= line * 0.8 - 15 && u.gapM / dt < 7.5 ? u.gapM : null, m = way === null ? line : Math.max(way, 0);
-        if (m / dt >= 0.45 && m / dt < 7.5) { S.m += m; S.mv += dt; S.filled += m; S.filledS += dt; } else S.still += dt;
+        if (m / dt >= 0.45 && m / dt < 7.5) { S.m += m; S.mv += dt; S.filled += m; S.filledS += dt; if (way === null) S.fl += m; } else S.still += dt;
         k = null; smooth(f, 1); L.xy = [f.x, f.y]; run = { on, p0: p, p1: p, g: 0 }; return marks();
       }
       const d = smooth(f, dt), v = Math.hypot(k.vx, k.vy), told = num(f.speed) && f.speed >= 0; if (told) sp = sp === null ? f.speed : sp + (f.speed - sp) * Math.min(1, dt * 0.6); else sp = null;
       const slow = told ? sp < (L.idle || slowT ? 0.9 : 0.6) && v < 3 : v < (L.idle || slowT ? 0.9 : 0.75); L.xy = [f.x, f.y];
       if (run && run.on !== on) close(); if (!run) run = { on, p0: on ? p : 0, p1: on ? p : 0, g: 0 };
       if (slow) { slowT += dt; slowG += d; if (slowT > 7) { S.still += slowT; slowT = slowG = 0; L.idle = true; } if (L.idle) { S.still += slowT; slowT = slowG = 0; } }
-      else { L.idle = false; S.mv += dt + slowT; run.acc = Math.max(run.acc || 0, acc); run.g += d + slowG; slowT = slowG = 0; if (on) run.p1 = p; if (run.g >= CHUNK) { close(); run = { on, p0: p, p1: p, g: 0 }; } }
+      else { L.idle = false; S.mv += dt + slowT; run.acc = Math.max(run.acc || 0, acc); run.g += d + slowG; run.t = (run.t || 0) + dt; if (told) { run.v = (run.v || 0) + (f.speed + (run.sp === undefined ? f.speed : run.sp)) / 2 * dt; run.vt = (run.vt || 0) + dt; run.sp = f.speed; } slowT = slowG = 0; if (on) run.p1 = p; if (run.g >= CHUNK) { close(); run = { on, p0: p, p1: p, g: 0, sp: told ? f.speed : undefined }; } }
       return marks();
     },
     end() { close(); S.mv += slowT; slowT = 0; if (bucket && bucket.n) { S.alt.push([Math.round(bucket.t), bucket.s / bucket.n, bucket.a / bucket.n]); bucket = null; } S.m = Math.max(S.m, shown); return L.result(); },
-    result() { const e = climb(S.alt, S.tl - S.t0); return { m: total(), mv: S.mv + slowT, still: S.still, s: S.tl - S.t0, filled: S.filled, splits: S.splits.slice(), margin: 6 + S.am * 0.8 + S.rm * 0.01 + S.filled * 0.02 + Math.max(0, total() - S.rm - S.filled) * 0.04, ...e }; },
+    result() { const e = climb(S.alt, S.tl - S.t0); return { m: total(), mv: S.mv + slowT, still: S.still, s: S.tl - S.t0, filled: S.filled, splits: S.splits.slice(), guess: S.fl, margin: 6 + S.am * 0.8 + S.rm * 0.01 + (S.filled - S.fl) * 0.02 + S.fl * 0.35 + Math.max(0, total() - S.rm - S.filled) * 0.03, ...e }; },
     state() { const c = { ...S, m: total(), mv: S.mv + slowT, alt: S.alt.map(q => q.slice()), splits: S.splits.slice() }; return c; }
   };
   return L;

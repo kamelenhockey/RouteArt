@@ -6,6 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:; connect-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
 <title>RouteArt</title>
 <meta name="description" content="Teken een vorm en loop hem als hardlooproute door Groningen of een andere plek in Nederland.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RouteArt: loop een tekening">
+<meta property="og:description" content="Open de route op je telefoon en loop hem mee.">
+<meta property="og:image" content="https://kamelenhockey.github.io/RouteArt/deel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -41,7 +48,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 #mine svg{width:16px;height:16px}#mineN:empty{display:none}
 #tools>*{flex-shrink:0}
 #tools{flex:1;overflow-y:auto;padding:4px 16px 10px;display:flex;flex-direction:column;gap:11px;scrollbar-width:thin}
-.go{padding:10px 16px 12px;display:flex;gap:8px;border-top:1px solid var(--line);background:var(--paper)}
+.go{padding:10px 16px 12px;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);background:var(--paper)}
 .primary{background:var(--ink);color:var(--paper);font-weight:600;min-height:42px;flex:1}
 .primary:hover:not(:disabled){background:#2A3A40}
 #surprise{min-height:42px;display:flex;align-items:center;gap:7px;padding:0 12px}
@@ -157,6 +164,15 @@ dialog{border:1px solid var(--ink);border-radius:4px;background:var(--card);colo
 #areaRow{display:flex;align-items:center;gap:10px;flex:1 0 100%;padding:8px 0 4px}#areaRow button{min-height:36px}#area .an{display:none}#areaRow[hidden]{display:none}#areaRow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #areaIn{width:100%;height:46px;font:inherit;font-size:16px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);padding:0 12px;margin:6px 0 4px;-webkit-appearance:none;appearance:none}#dArea .lab{display:block;margin-top:14px}
 #areaList{list-style:none;margin:4px 0 12px;padding:0}#areaList li{border-top:1px solid #D5D4CB}#areaList li:last-child{border-bottom:1px solid #D5D4CB}#areaList button{width:100%;min-height:50px;border:0;border-radius:0;background:none;text-align:left;padding:7px 4px;display:flex;flex-direction:column;gap:1px}#areaList small{color:var(--soft);font-size:13px;font-weight:400}
+.ddTop{display:flex;align-items:flex-start;gap:12px}.ddTop>div:first-child{flex:1;min-width:0}#ddLine{flex:none;width:92px;height:70px;background:var(--paper);display:grid;place-items:center}#ddLine[hidden]{display:none}#ddLine svg{width:84px;height:62px;fill:none;stroke:var(--route);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+#ddNameRow{margin:10px 0 0}#ddNameRow[hidden]{display:none}#ddName,#lkIn{width:100%;height:44px;font-size:16px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);padding:0 11px;margin-top:5px}
+#sgs{margin:0 0 14px}#sgs button{min-height:42px;font-weight:600}#dSaved h3{font-size:16px;margin:18px 0 6px}
+#bkTot{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px 14px;margin:0;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}#bkTot dt{font-size:13px;color:var(--soft)}#bkTot dd{margin:0;font-size:26px;font-weight:650;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}#bkTot dd small{font-size:13px;letter-spacing:0;font-weight:600}
+#bkRuns{list-style:none;margin:0;padding:0}#bkRuns li{border-top:1px solid var(--line)}#bkRuns li:last-child{border-bottom:1px solid var(--line)}#bkRuns button{width:100%;border:0;border-radius:0;background:none;display:flex;gap:12px;align-items:center;text-align:left;padding:8px 0;min-height:62px}#bkRuns svg,#bkRuns button>span{width:62px;height:46px;flex:none;fill:none;stroke:var(--route);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}#bkRuns b{display:block;overflow-wrap:anywhere}#bkRuns small{color:var(--soft);font-size:13px;font-weight:400}
+.got-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-bottom:12px}.got-grid button{position:relative;border:1px solid var(--line);background:none;min-height:58px;padding:5px;display:grid;place-items:center}.got-grid svg{width:42px;height:42px;fill:none;stroke:#B9BBB3;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.got-grid .got{border-color:var(--ink);background:#fff}.got-grid .got svg{stroke:var(--route);stroke-width:6}.got-grid i{position:absolute;right:3px;bottom:2px;font-size:11px;font-style:normal;font-weight:650}.got-grid.abc{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}.got-grid.abc button{min-height:48px}.got-grid.abc svg{width:28px;height:32px}
+#shStyle button{min-height:42px;font-weight:600}#shImg{display:block;width:100%;max-width:340px;aspect-ratio:4/5;margin:12px auto 8px;border:1px solid var(--line);background:var(--paper);object-fit:contain}#dShare .primary,#dFree .primary{flex:none;padding:0 18px}#dShare .row button,#dFree .row button{min-height:44px}
+#navTop svg.line{stroke:var(--route);stroke-width:3}#ddDel.sure{background:var(--route);color:#1a0a05}
+#freeRun{min-height:42px;display:flex;align-items:center;gap:7px;padding:0 12px}#freeRun[hidden],#shareR[hidden]{display:none}#shareR:not([hidden]){display:flex}
 dialog.wide{width:min(780px,calc(100vw - 32px))}
 dialog h3{margin:16px 0 7px;font-size:14px}
 .txt{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -213,10 +229,10 @@ dialog .row{flex-wrap:wrap;margin-top:6px}
   #prefs{border:0;padding:0;margin:0}#prefs summary{display:none}#prefs .opt{padding:9px 0}#prefs .opt:first-of-type{padding-top:0}
   #panel:not(.shut)~#stage #sheet{display:block}#panel:not(.shut)~#stage :is(#acts,#alts,#facts dl){display:none}#panel:not(.shut)~#stage #facts{display:flex;align-items:baseline;justify-content:space-between;gap:12px}#panel:not(.shut)~#stage #km{font-size:22px}
   #panel.shut #tools{display:none}
-  .brand{flex-wrap:nowrap;padding:6px 14px;gap:6px}#areaRow{flex:0 1 auto;min-width:0;padding:0}#areaRow .lab,#areaRow b,#area .ag{display:none}#area{min-width:0;max-width:46vw;padding:0 10px}#areaRow #area{min-height:40px}#area .an{display:flex;align-items:center;gap:5px;min-width:0}#area .an svg{width:17px;height:17px;flex:none}#areaNm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.brand>svg{height:28px;margin-right:auto}#mine{min-height:40px}#mine span{display:none}
+  .brand{flex-wrap:nowrap;padding:6px 14px;gap:6px}#areaRow{flex:0 1 auto;min-width:0;padding:0}#areaRow .lab,#areaRow b,#area .ag{display:none}#area{min-width:0;max-width:46vw;padding:0 10px}#areaRow #area{min-height:40px}#area .an{display:flex;align-items:center;gap:5px;min-width:0}#area .an svg{width:17px;height:17px;flex:none}#areaNm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.brand>svg{height:28px;margin-right:auto}#mine{min-height:40px}#mine svg{display:none}#mine{white-space:nowrap;font-size:13.5px}
   #savedList li{grid-template-columns:auto minmax(0,1fr)}#savedList .btns{grid-column:1/-1}#savedList .btns button{min-height:40px}#savedList .btns .open2{flex:1}
   dialog{padding:16px 14px}
-  .go{padding:8px 14px}
+  .go{flex-wrap:nowrap;padding:8px 14px;gap:7px}.go #go{flex:1.15;min-width:0;padding:0 6px}.go #surprise,.go #freeRun{flex:1;min-width:0;padding:0 6px;gap:5px;justify-content:center;font-size:14px;white-space:nowrap}
   #tools button,.seg button,.quick button,select{min-height:40px}#viaList button{min-width:44px}.ex button{min-height:52px!important}
   #stage{min-height:0}
   #top{left:8px;top:8px;right:56px}#mapTools{right:8px;top:8px}
@@ -234,7 +250,7 @@ dialog .row{flex-wrap:wrap;margin-top:6px}
 }
 @media (max-width:760px){input[type=text],select{font-size:16px!important}
   #panel{padding-bottom:env(safe-area-inset-bottom)}#top{top:calc(8px + env(safe-area-inset-top))}#mapTools{top:calc(8px + env(safe-area-inset-top))}
-  #acts .opt2{display:none}#acts #save{grid-column:1/-1}}
+  #acts .opt2{display:none}html:not(.web) #acts #save{grid-column:1/-1}}
 @media (max-width:760px) and (max-height:700px){#alts{display:none}}
 #nav{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));gap:8px;z-index:3}
 #nav>*{pointer-events:auto}
@@ -278,7 +294,7 @@ body.nav #panel,body.nav #top,body.nav #bottom,body.nav #mapTools{display:none}
 #dRun details{margin:14px 0 12px}
 kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;border-radius:3px;padding:2px 5px;opacity:.8}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:350px){#tabs{grid-template-columns:.8fr 1.05fr 1.45fr 1.3fr}#tabs button{padding:6px 5px}#tabs b{font-size:12px;letter-spacing:-.01em}#tabs small{font-size:11px}#panel.shut~#stage #sheet{display:block}#acts{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:350px){.go svg{display:none!important}#tabs{grid-template-columns:.8fr 1.05fr 1.45fr 1.3fr}#tabs button{padding:6px 5px}#tabs b{font-size:12px;letter-spacing:-.01em}#tabs small{font-size:11px}#panel.shut~#stage #sheet{display:block}#acts{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -338,7 +354,7 @@ kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;bo
     <div class="row" style="justify-content:space-between"><button class="link" id="infoBtn">Kaartinfo</button><button class="link" id="openMap">Kaartbestand openen</button><input type="file" id="file" accept=".json,application/json" hidden></div>
     </div>
   </div>
-  <div class="go"><button id="go" class="primary">Zoek route</button><button id="surprise"><svg class="i" viewBox="0 0 20 20"><path d="M4 4h12v12H4z"/><circle cx="7.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="7.5" cy="12.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="12.5" r=".9" fill="currentColor"/></svg><span>Verras me</span></button><button id="stop" hidden>Stop</button></div>
+  <div class="go"><button id="go" class="primary">Zoek route</button><button id="surprise"><svg class="i" viewBox="0 0 20 20"><path d="M4 4h12v12H4z"/><circle cx="7.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="7.5" cy="12.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="12.5" r=".9" fill="currentColor"/></svg><span>Verras me</span></button><button id="freeRun" hidden><svg class="i" viewBox="0 0 20 20"><path d="M3 15c3-9 6 4 9-3s3-7 5-7"/><circle cx="3" cy="15" r="1.6" fill="currentColor"/></svg><span>Vrij lopen</span></button><button id="stop" hidden>Stop</button></div>
 </aside>
 <main id="stage" tabindex="0" aria-label="Kaart. Pijltjes verschuiven, plus en min zoomen, C centreert, spatie ingedrukt vergelijkt met de schets.">
   <div id="spin"><canvas id="base" aria-hidden="true"></canvas><canvas id="over" aria-hidden="true"></canvas></div>
@@ -365,6 +381,7 @@ kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;bo
         <button id="gpx"><svg class="i" viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg><span>Download GPX</span></button>
         <button id="play"><svg class="i" viewBox="0 0 20 20"><path id="playI" d="M6 4l10 6-10 6z"/></svg><span id="playTxt" class="num">Speel af</span></button>
         <button id="save"><svg class="i" viewBox="0 0 20 20"><path id="saveI" d="M5 3h10v14l-5-4-5 4z"/></svg><span id="saveTxt">Bewaar route</span></button>
+        <button id="shareR" hidden><svg class="i" viewBox="0 0 20 20"><path d="M10 12V3M6.5 6L10 2.5 13.5 6M5 9H4v8h12V9h-1"/></svg><span>Deel route</span></button>
         <button id="poster" class="opt2"><svg class="i" viewBox="0 0 20 20"><path d="M4 3h12v14H4zM7 13l3-5 2 3 1-1"/></svg><span>Bewaar poster</span></button>
       </div>
     </section>
@@ -374,7 +391,7 @@ kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;bo
     <div id="navTop"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="navArrow"/></svg><div id="navTxt"><b id="navDist" class="num"></b><span id="navDo"></span><small id="navThen"></small></div></div>
     <div id="navWarn" class="chip" hidden></div>
     <button id="navBack" hidden>Terug naar mijn positie</button>
-    <div id="navBot"><dl class="num"><div><dt>Te gaan</dt><dd id="nLeft"></dd></div><div><dt>Tijd</dt><dd id="nTime"></dd></div><div><dt>Gem. tempo</dt><dd id="nPace"></dd></div></dl>
+    <div id="navBot"><dl class="num"><div><dt id="nL1">Te gaan</dt><dd id="nLeft"></dd></div><div><dt id="nL2">Tijd</dt><dd id="nTime"></dd></div><div><dt id="nL3">Gem. tempo</dt><dd id="nPace"></dd></div></dl>
       <div class="nb"><button id="nVoice" aria-pressed="true"><svg class="i" viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8zM13 7.5a4 4 0 0 1 0 5M15.5 5a7.5 7.5 0 0 1 0 10"/></svg><span>Stem</span></button><button id="nNorth" aria-pressed="false" aria-label="Noord boven"><svg class="i" viewBox="0 0 20 20"><path d="M10 2l4 8h-8zM10 18l-4-8h8z"/></svg><span>Noord</span></button><button id="nPocket"><svg class="i" viewBox="0 0 20 20"><path d="M15.5 12A6.5 6.5 0 0 1 8 4.5a6.5 6.5 0 1 0 7.5 7.5z"/></svg><span>Zakmodus</span></button><button id="nStop"><svg class="i" viewBox="0 0 20 20"><path d="M6 6h8v8H6z"/></svg><span>Stop</span></button></div></div>
     <div id="pocket" hidden><div id="pkTxt"><b>Zakmodus</b><span>Gps en stem lopen door. Druk niet op de zijknop, want dan stopt de gps.</span></div><button id="pkOpen" aria-label="Zakmodus sluiten: houd ingedrukt"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="pkRing" cx="60" cy="60" r="54" pathLength="100"/></svg><span>Houd vast</span></button></div>
   </section>
@@ -398,9 +415,16 @@ kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;bo
   <p class="sub">Heel Nederland staat erin. Een gebied is ongeveer 10 bij 10 km en gebruikt eenmalig hooguit 1,5 MB. Daarna werkt het zonder internet.</p>
   <div class="row"><button data-close>Sluiten</button></div></dialog>
 <dialog id="dSaved" class="wide" aria-labelledby="dvT"><h2 id="dvT" tabindex="-1" autofocus>Mijn routes</h2>
+  <div class="seg" id="sgs" role="group" aria-label="Wat wil je zien?"><button id="sgRoutes" aria-pressed="true">Bewaarde routes</button><button id="sgBook" aria-pressed="false">Verzameling</button></div>
+  <div id="vRoutes">
   <p id="savedMsg" role="status" hidden></p>
   <ul id="savedList"></ul>
-  <p class="sub">Je routes staan alleen in deze browser, op dit apparaat. Wis je je browsergegevens, dan zijn ze weg. Bewaar daarom af en toe een back-up.</p>
+  </div>
+  <div id="vBook" hidden><dl id="bkTot" class="num"></dl>
+    <h3>Gelopen</h3><p id="bkNone" class="sub">Nog geen loops. Loop een route of kies Vrij lopen, dan komt hij hier vanzelf te staan.</p><ul id="bkRuns"></ul><button id="bkMore" class="lk" hidden></button>
+    <h3 id="bkCount"></h3><p class="sub">Een vorm telt mee als je minstens 80% van de tekening hebt gelopen. Tik op een vorm om hem te kiezen.</p><div id="bkShapes" class="got-grid"></div>
+    <h3 id="bkCount2"></h3><div id="bkChars" class="got-grid abc"></div></div>
+  <p class="sub">Je routes en loops staan alleen in deze browser, op dit apparaat. Wis je je browsergegevens, dan zijn ze weg. Bewaar daarom af en toe een back-up.</p>
   <div class="row"><button data-close>Sluiten</button><button id="backup">Back-up bewaren</button><button id="restore">Back-up openen</button><input type="file" id="backFile" accept=".json,application/json" hidden></div></dialog>
 <dialog id="dRun" aria-labelledby="drT"><h2 id="drT" tabindex="-1" autofocus>Route lopen</h2>
   <p id="drWhat"></p><p id="drHow"></p>
@@ -408,9 +432,20 @@ kbd{font:600 11px/1 inherit;font-family:inherit;border:1px solid currentColor;bo
   <div class="row"><button id="drLive" class="primary">Start met mijn locatie</button><button id="drSim">Proefloop zonder gps</button><button data-close>Sluiten</button></div>
   <details id="drList"><summary>Afslagen bekijken<svg class="i" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></summary><ol id="cueList" class="num"></ol></details>
   <p class="sub">Let altijd op het verkeer en de echte borden. De kaart is een momentopname.</p></dialog>
-<dialog id="dDone" aria-labelledby="ddT"><h2 id="ddT" tabindex="-1" autofocus></h2><p id="ddTxt" class="num"></p>
+<dialog id="dDone" aria-labelledby="ddT"><div class="ddTop"><div><h2 id="ddT" tabindex="-1" autofocus></h2><p id="ddTxt" class="num"></p></div><div id="ddLine" aria-hidden="true"></div></div>
+  <div id="ddNameRow" hidden><label class="lab" for="ddName">Wat heb je getekend?</label><input id="ddName" type="text" maxlength="60" autocomplete="off" placeholder="Vrije loop"></div>
   <dl id="ddGrid" class="num"></dl><p id="ddNote" class="sub num"></p><table id="ddKm" class="num" hidden><caption>Tijd per kilometer</caption><tbody></tbody></table><p id="ddMsg" class="sub" role="status"></p>
-  <div class="row"><button id="ddSave" class="primary">Bewaar als gelopen</button><button id="ddGpx">Mijn loop als GPX</button><button data-close>Sluiten</button></div></dialog>
+  <div class="row"><button id="ddPic" class="primary">Deel plaatje</button><button id="ddOpen">Open route</button><button id="ddGpx">Mijn loop als GPX</button><button id="ddDel">Verwijder</button><button data-close>Sluiten</button></div></dialog>
+<dialog id="dShare" aria-labelledby="shT"><h2 id="shT" tabindex="-1" autofocus>Deel je loop</h2>
+  <div class="seg" id="shStyle" role="group" aria-label="Stijl van het plaatje"><button data-st="kaart" aria-pressed="true">Kaart</button><button data-st="licht" aria-pressed="false">Licht</button><button data-st="donker" aria-pressed="false">Donker</button></div>
+  <img id="shImg" alt=""><p id="shHint" class="sub"></p><p id="shMsg" class="sub" role="status"></p>
+  <div class="row"><button id="shGo" class="primary">Delen of bewaren</button><button data-close>Sluiten</button></div></dialog>
+<dialog id="dLink" aria-labelledby="lkT"><h2 id="lkT">Link naar je route</h2><p>Kopieer deze link en stuur hem door.</p><input id="lkIn" type="text" readonly aria-label="Link"><div class="row"><button data-close>Sluiten</button></div></dialog>
+<dialog id="dFree" aria-labelledby="frT"><h2 id="frT" tabindex="-1" autofocus>Vrij lopen</h2>
+  <p>Loop waar je wilt, zonder route. RouteArt meet je afstand en tempo en tekent je lijn op de kaart. Na afloop zie je wat je hebt getekend.</p>
+  <p>Telefoon in je zak? Tik op Zakmodus. Gebruik niet de zijknop, want dan stopt de gps.</p>
+  <label class="opt"><input type="checkbox" id="frVoice" checked><span>Elke kilometer mijn tempo noemen<small>Zet je telefoon niet op stil.</small></span></label>
+  <div class="row"><button id="frGo" class="primary">Start</button><button data-close>Sluiten</button></div></dialog>
 <dialog id="dInfo" aria-labelledby="diT"><h2 id="diT">Kaartinfo</h2>
   <table class="num" id="infoTab"></table>
   <p>Kaartgegevens © OpenStreetMap contributors, beschikbaar onder de Open Database License (ODbL) 1.0: https://www.openstreetmap.org/copyright. De ingesloten, bewerkte gegevens vallen onder dezelfde licentie.</p>
@@ -1711,10 +1746,10 @@ const MapCodec = (() => {
   }
   /* Voegt losse stukken samen tot een kaart. Knopen op de rand komen in beide stukken voor en worden weer een knoop. */
   function merge(T, box) {
-    let n = 0; for (const t of T) n += t.lat.length; const lat = new Float64Array(n), lon = new Float64Array(n), ids = new Float64Array(n), edge = new Map(), nodeTags = new Map(), ways = [], bg = [], places = [], parks = []; let k = 0;
+    let n = 0; for (const t of T) n += t.lat.length; const lat = new Float64Array(n), lon = new Float64Array(n), ids = new Float64Array(n), edge = new Map(), used = new Set(), nodeTags = new Map(), ways = [], bg = [], places = [], parks = []; let k = 0;
     for (const t of T) {
       const g = new Int32Array(t.lat.length), sh = new Set(t.shared);
-      for (let i = 0; i < g.length; i++) { const key = t.lat[i] * 1e8 + t.lon[i]; if (sh.has(i)) { const e = edge.get(key); if (e !== undefined) { g[i] = e; continue; } edge.set(key, k); } ids[k] = key; lat[k] = t.lat[i] / 1e6; lon[k] = t.lon[i] / 1e6; g[i] = k++; }
+      for (let i = 0; i < g.length; i++) { const key = t.lat[i] * 1e8 + t.lon[i]; if (sh.has(i)) { const e = edge.get(key); if (e !== undefined) { g[i] = e; continue; } edge.set(key, k); } let id = key; if (used.has(id)) { id = -key; while (used.has(id)) id -= 5e14; } used.add(id); ids[k] = id; lat[k] = t.lat[i] / 1e6; lon[k] = t.lon[i] / 1e6; g[i] = k++; }
       t.tagN.forEach((i, q) => nodeTags.set(g[i], t.nt[t.tagT[q]]));
       t.refs.forEach((r, w) => { const tags = Object.assign({}, t.tags[t.wt[w]]); if (t.wn[w]) tags.name = t.names[t.wn[w] - 1]; ways.push({ id: ways.length + 1, refs: r.map(i => g[i]), tags }); });
       for (const [name, i] of t.parks) parks.push([name, bg.length + i]); bg.push(...t.bg); places.push(...t.places);
@@ -1866,8 +1901,8 @@ const RunLog = (() => {
 'use strict';
 const num = v => typeof v === 'number' && Number.isFinite(v), GAP = 12, CHUNK = 120;
 function create(old) {
-  const S = { rm: 0, am: 8, m: 0, mv: 0, still: 0, filled: 0, filledS: 0, t0: 0, tl: 0, splits: [], alt: [] };
-  if (old && ['rm', 'am', 'm', 'mv', 'still', 'filled', 'filledS', 't0', 'tl'].every(k => num(old[k]) && old[k] >= 0) && Array.isArray(old.splits) && old.splits.every(num) && Array.isArray(old.alt) && old.alt.every(q => Array.isArray(q) && q.length === 3 && q.every(num))) Object.assign(S, old, { splits: old.splits.slice(), alt: old.alt.map(q => q.slice()) });
+  const S = { fl: 0, rm: 0, am: 8, m: 0, mv: 0, still: 0, filled: 0, filledS: 0, t0: 0, tl: 0, splits: [], alt: [] };
+  if (old && ['fl', 'rm', 'am', 'm', 'mv', 'still', 'filled', 'filledS', 't0', 'tl'].every(k => num(old[k]) && old[k] >= 0) && Array.isArray(old.splits) && old.splits.every(num) && Array.isArray(old.alt) && old.alt.every(q => Array.isArray(q) && q.length === 3 && q.every(num))) Object.assign(S, old, { splits: old.splits.slice(), alt: old.alt.map(q => q.slice()) });
   let sp = null, k = null, run = null, slowT = 0, slowG = 0, bucket = null, shown = S.m;
   // Kalmanfilter met vaste snelheid: haalt het zenuwachtige springen van gps uit de lijn, anders loop je op papier te ver
   const smooth = (f, dt) => {
@@ -1877,8 +1912,10 @@ function create(old) {
     const px = k.x + k.vx * dt, py = k.y + k.vy * dt, ex = f.x - px, ey = f.y - py, x = px + g * ex, y = py + g * ey, d = Math.hypot(x - k.x, y - k.y);
     k = { x, y, vx: k.vx + h * ex, vy: k.vy + h * ey, a: (1 - g) * a, b: (1 - g) * b, c: c - h * b }; return d;
   };
+  // Zonder route: de snelheid die de telefoon zelf meet (doppler) is rustiger dan het verschil tussen punten, dat door gps-ruis altijd iets te lang uitvalt.
+  const own = c => c.vt > 0.8 * c.t && Math.abs(c.v - c.g) <= 0.16 * c.g + 10 ? 0.8 * c.v + 0.2 * c.g : c.g;
   // Op de route is de afstand langs de straat nauwkeuriger dan losse gps-punten. Verschillen ze te veel, dan telt de gps.
-  const best = c => { const r = c.p1 - c.p0, over = c.g - r; return c.on && over <= 0.3 * c.g + 8 + (c.acc || 0) && -over <= 0.13 * c.g + 8 ? Math.max(0, r) : c.g; };
+  const best = c => { const r = c.p1 - c.p0, over = c.g - r; return c.on && over <= 0.3 * c.g + 8 + (c.acc || 0) && -over <= 0.13 * c.g + 8 ? Math.max(0, r) : own(c); };
   const close = () => { if (run) { const b = best(run); S.m += b; if (run.on && b === Math.max(0, run.p1 - run.p0)) S.rm += b; } run = null; };
   const total = () => shown = Math.max(shown, S.m + (run ? best(run) : 0));
   let m0 = S.m, v0 = S.mv; // tijd op de hele kilometer, ook als die midden in een stuk zonder gps ligt
@@ -1894,18 +1931,18 @@ function create(old) {
       const dt = f.t - S.tl; if (dt <= 0) return []; S.tl = f.t;
       if (dt > GAP) { // scherm op slot of geen signaal: vul aan langs de route, anders in een rechte lijn
         close(); if (slowT) { S.still += slowT; slowT = slowG = 0; } const line = L.xy ? Math.hypot(f.x - L.xy[0], f.y - L.xy[1]) : 0, way = u && num(u.gapM) && u.gapM >= line * 0.8 - 15 && u.gapM / dt < 7.5 ? u.gapM : null, m = way === null ? line : Math.max(way, 0);
-        if (m / dt >= 0.45 && m / dt < 7.5) { S.m += m; S.mv += dt; S.filled += m; S.filledS += dt; } else S.still += dt;
+        if (m / dt >= 0.45 && m / dt < 7.5) { S.m += m; S.mv += dt; S.filled += m; S.filledS += dt; if (way === null) S.fl += m; } else S.still += dt;
         k = null; smooth(f, 1); L.xy = [f.x, f.y]; run = { on, p0: p, p1: p, g: 0 }; return marks();
       }
       const d = smooth(f, dt), v = Math.hypot(k.vx, k.vy), told = num(f.speed) && f.speed >= 0; if (told) sp = sp === null ? f.speed : sp + (f.speed - sp) * Math.min(1, dt * 0.6); else sp = null;
       const slow = told ? sp < (L.idle || slowT ? 0.9 : 0.6) && v < 3 : v < (L.idle || slowT ? 0.9 : 0.75); L.xy = [f.x, f.y];
       if (run && run.on !== on) close(); if (!run) run = { on, p0: on ? p : 0, p1: on ? p : 0, g: 0 };
       if (slow) { slowT += dt; slowG += d; if (slowT > 7) { S.still += slowT; slowT = slowG = 0; L.idle = true; } if (L.idle) { S.still += slowT; slowT = slowG = 0; } }
-      else { L.idle = false; S.mv += dt + slowT; run.acc = Math.max(run.acc || 0, acc); run.g += d + slowG; slowT = slowG = 0; if (on) run.p1 = p; if (run.g >= CHUNK) { close(); run = { on, p0: p, p1: p, g: 0 }; } }
+      else { L.idle = false; S.mv += dt + slowT; run.acc = Math.max(run.acc || 0, acc); run.g += d + slowG; run.t = (run.t || 0) + dt; if (told) { run.v = (run.v || 0) + (f.speed + (run.sp === undefined ? f.speed : run.sp)) / 2 * dt; run.vt = (run.vt || 0) + dt; run.sp = f.speed; } slowT = slowG = 0; if (on) run.p1 = p; if (run.g >= CHUNK) { close(); run = { on, p0: p, p1: p, g: 0, sp: told ? f.speed : undefined }; } }
       return marks();
     },
     end() { close(); S.mv += slowT; slowT = 0; if (bucket && bucket.n) { S.alt.push([Math.round(bucket.t), bucket.s / bucket.n, bucket.a / bucket.n]); bucket = null; } S.m = Math.max(S.m, shown); return L.result(); },
-    result() { const e = climb(S.alt, S.tl - S.t0); return { m: total(), mv: S.mv + slowT, still: S.still, s: S.tl - S.t0, filled: S.filled, splits: S.splits.slice(), margin: 6 + S.am * 0.8 + S.rm * 0.01 + S.filled * 0.02 + Math.max(0, total() - S.rm - S.filled) * 0.04, ...e }; },
+    result() { const e = climb(S.alt, S.tl - S.t0); return { m: total(), mv: S.mv + slowT, still: S.still, s: S.tl - S.t0, filled: S.filled, splits: S.splits.slice(), guess: S.fl, margin: 6 + S.am * 0.8 + S.rm * 0.01 + (S.filled - S.fl) * 0.02 + S.fl * 0.35 + Math.max(0, total() - S.rm - S.filled) * 0.03, ...e }; },
     state() { const c = { ...S, m: total(), mv: S.mv + slowT, alt: S.alt.map(q => q.slice()), splits: S.splits.slice() }; return c; }
   };
   return L;
@@ -1934,6 +1971,79 @@ function sieve() {
   };
 }
 return { create, climb, sieve };
+})();
+
+/* Route in een link: alleen de knikpunten gaan mee. Daartussen loopt de route de kortste weg, zodat de ontvanger precies dezelfde lijn terugkrijgt. */
+const RouteLink = (() => {
+'use strict';
+const VERSION = 1, AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function writer() {
+  const b = [], w = { b, u(v) { v = Math.round(v); if (!(v >= 0) || v > 9e15) throw new Error('getal'); while (v > 127) { b.push(v % 128 + 128); v = Math.floor(v / 128); } b.push(v); }, z(v) { v = Math.round(v); w.u(v < 0 ? -2 * v - 1 : 2 * v); }, s(t) { const q = new TextEncoder().encode(t); w.u(q.length); for (const c of q) b.push(c); } }; return w;
+}
+function reader(b) {
+  let p = 0; const r = { u() { let v = 0, m = 1, c; do { if (p >= b.length) throw new Error('kort'); c = b[p++]; v += (c & 127) * m; m *= 128; } while (c & 128); return v; }, z() { const v = r.u(); return v % 2 ? -(v + 1) / 2 : v / 2; }, s(max) { const n = r.u(); if (n > max * 4 || p + n > b.length) throw new Error('tekst'); const t = new TextDecoder().decode(Uint8Array.from(b.slice(p, p + n))); p += n; return t.slice(0, max); } }; return r;
+}
+const text = b => { const c = b.reduce((s, v) => (s * 31 + v) % 4093, 7), q = b.concat([c >> 6 & 63 | 64, c & 63 | 64]); let o = ''; for (let i = 0; i < q.length; i += 3) { const v = q[i] << 16 | (q[i + 1] || 0) << 8 | (q[i + 2] || 0), k = Math.min(3, q.length - i); for (let j = 0; j <= k; j++) o += AB[v >> 18 - 6 * j & 63]; } return o + 'x'; };
+function bytes(t) { if (!/^[A-Za-z0-9_-]{8,9000}x$/.test(t)) throw new Error('teken'); t = t.slice(0, -1); const b = []; for (let i = 0; i < t.length; i += 4) { let v = 0, k = Math.min(4, t.length - i); for (let j = 0; j < 4; j++) v = v << 6 | (j < k ? AB.indexOf(t[i + j]) : 0); for (let j = 0; j < k - 1; j++) b.push(v >> 16 - 8 * j & 255); } const d = b.pop(), c = b.pop(), s = b.reduce((s, v) => (s * 31 + v) % 4093, 7); if ((s >> 6 & 63 | 64) !== c || (s & 63 | 64) !== d) throw new Error('afgebroken'); return b; }
+
+/* Buren per knoop, alleen wat een voetganger volgens de gekozen instelling mag */
+function graph(net, bike) {
+  const key = bike ? 'linkB' : 'linkA'; if (net[key]) return net[key]; const n = net.n, deg = new Int32Array(n + 1), ok = s => !(net.segF[s] & 32) || bike;
+  for (let s = 0; s < net.segA.length; s++) if (ok(s)) { if (net.segF[s] & 1) deg[net.segA[s] + 1]++; if (net.segF[s] & 2) deg[net.segB[s] + 1]++; }
+  for (let i = 0; i < n; i++) deg[i + 1] += deg[i]; const at = deg.slice(), to = new Int32Array(deg[n]), len = new Float64Array(deg[n]);
+  for (let s = 0; s < net.segA.length; s++) if (ok(s)) { const a = net.segA[s], b = net.segB[s]; if (net.segF[s] & 1) { to[at[a]] = b; len[at[a]++] = net.segL[s]; } if (net.segF[s] & 2) { to[at[b]] = a; len[at[b]++] = net.segL[s]; } }
+  return net[key] = { off: deg, to, len };
+}
+/* Kortste paden vanaf een knoop tot een bepaalde afstand, of tot een doel */
+function reach(G, from, max, goal) {
+  const D = new Map([[from, 0]]), P = new Map(), done = new Set(), H = [[0, from]];
+  const up = i => { while (i) { const p = i - 1 >> 1; if (H[p][0] < H[i][0] || H[p][0] === H[i][0] && H[p][1] <= H[i][1]) break; [H[p], H[i]] = [H[i], H[p]]; i = p; } }, down = () => { let i = 0; for (;;) { let m = i; for (const c of [2 * i + 1, 2 * i + 2]) if (c < H.length && (H[c][0] < H[m][0] || H[c][0] === H[m][0] && H[c][1] < H[m][1])) m = c; if (m === i) return; [H[m], H[i]] = [H[i], H[m]]; i = m; } };
+  while (H.length) { const [d, v] = H[0], e = H.pop(); if (H.length) { H[0] = e; down(); } if (done.has(v)) continue; done.add(v); if (v === goal) break; for (let k = G.off[v]; k < G.off[v + 1]; k++) { const w = G.to[k], q = d + G.len[k]; if (q > max) continue; const o = D.get(w); if (o === undefined || q < o - 1e-9) { D.set(w, q); P.set(w, v); H.push([q, w]); up(H.length - 1); } } }
+  return { D, P, done };
+}
+function shorten(net, bike, N) {
+  const G = graph(net, bike), keep = [0], seen = new Map(), pos = v => Math.round(net.lat[v] * 1e6) * 1e8 + Math.round(net.lon[v] * 1e6); let i = 0;
+  for (let v = 0; v < net.n; v++) if (G.off[v + 1] > G.off[v]) seen.set(pos(v), (seen.get(pos(v)) || 0) + 1);
+  while (i < N.length - 1) {
+    let far = i + 1, c = 0; const cum = [0]; for (let j = i + 1; j < N.length && c < 1800; j++) { c += Math.hypot(net.X[N[j]] - net.X[N[j - 1]], net.Y[N[j]] - net.Y[N[j - 1]]); cum.push(c); }
+    const R = reach(G, N[i], c + 1); for (let j = i + 1; j < i + cum.length; j++) { if (R.P.get(N[j]) !== N[j - 1] || N[j] === N[i]) break; far = j; } // zolang het kortste pad onze route is
+    if (far < N.length - 1) { let j = far; while (j > i + 1 && seen.get(pos(N[j])) > 1) j--; if (seen.get(pos(N[j])) === 1) far = j; } keep.push(far); i = far;
+  }
+  return keep.map(k => N[k]);
+}
+function encode(rec, net) {
+  const w = writer(), sh = rec.shape, lib = !sh.text && !!sh.id && sh.id !== 'schets', ix = new Map(); net.ids.forEach((v, i) => ix.set(v, i)); const ids = rec.route.ids.slice(), st = rec.start, z0 = ids[0] === 0, z1 = ids[ids.length - 1] === 0; if (z0) ids.shift(); if (z1) ids.pop();
+  const N = ids.map(i => ix.get(i)); if (N.includes(undefined)) throw new Error('knoop'); const la = i => Math.round(net.lat[i] * 1e6), lo = i => Math.round(net.lon[i] * 1e6);
+  w.b.push(VERSION); w.u((rec.mode === 'loop' ? 1 : 0) | (rec.prefs.bike ? 2 : 0) | (rec.area ? 4 : 0) | (st ? 8 : 0) | (sh.text ? 16 : lib ? 0 : 32) | (rec.free ? 64 : 0) | (z0 ? 128 : 0) | (z1 ? 256 : 0));
+  if (rec.area) { w.s(rec.area.name); w.z(rec.area.la * 1e4); w.z(rec.area.lo * 1e4); }
+  w.u(rec.km * 10); w.u(rec.balance * 100); w.s(rec.name); w.s(sh.text || (lib ? sh.id : sh.name || 'Schets'));
+  if (!sh.text && !lib) { const m = Math.max(1, Math.ceil(sh.pts.length / 90)), P = sh.pts.filter((_, i) => i % m === 0 || i === sh.pts.length - 1); w.u(P.length); let a = 0, b = 0; for (const [x, y] of P) { const u = Math.round(x * 2), v = Math.round(y * 2); w.z(u - a); w.z(v - b); a = u; b = v; } }
+  const pl = rec.route.pl; w.z(pl.lat * 1e6); w.z(pl.lon * 1e6); w.z(pl.rot * 1e4); w.u(pl.scale * 1000); w.u(rec.route.length);
+  if (st) { const A = ix.get(st.a), B = ix.get(st.b); w.z(la(A) - Math.round(pl.lat * 1e6)); w.z(lo(A) - Math.round(pl.lon * 1e6)); w.z(la(B) - la(A)); w.z(lo(B) - lo(A)); w.u(st.t * 65535); }
+  const K = shorten(net, !!rec.prefs.bike, N); w.u(K.length); let a = Math.round(pl.lat * 1e6), b = Math.round(pl.lon * 1e6); for (const k of K) { w.z(la(k) - a); w.z(lo(k) - b); a = la(k); b = lo(k); }
+  return text(w.b);
+}
+function decode(t) {
+  const r = reader(bytes(t)); if (r.u() !== VERSION) throw new Error('versie'); const f = r.u(), o = { mode: f & 1 ? 'loop' : 'ab', bike: !!(f & 2), free: !!(f & 64), z0: !!(f & 128), z1: !!(f & 256) };
+  if (f & 4) o.area = { name: r.s(60), la: r.z() / 1e4, lo: r.z() / 1e4 }; o.km = r.u() / 10; o.balance = r.u() / 100; o.name = r.s(60); const id = r.s(40); if (f & 16) o.text = id; else if (!(f & 32)) o.id = id;
+  else { o.title = id; o.pts = []; const n = r.u(); if (n < 2 || n > 400) throw new Error('schets'); let a = 0, b = 0; for (let i = 0; i < n; i++) { a += r.z(); b += r.z(); o.pts.push([a / 2, b / 2]); } }
+  const la = r.z(), lo = r.z(); o.pl = { lat: la / 1e6, lon: lo / 1e6, rot: r.z() / 1e4, scale: r.u() / 1000 }; o.length = r.u();
+  if (f & 8) { const a = la + r.z(), b = lo + r.z(), c = a + r.z(), d = b + r.z(); o.start = { a: [a, b], b: [c, d], t: r.u() / 65535 }; }
+  const n = r.u(); if (n < 1 || n > 3000) throw new Error('punten'); o.way = []; let a = la, b = lo; for (let i = 0; i < n; i++) { a += r.z(); b += r.z(); o.way.push([a, b]); }
+  if (!(o.km >= 1 && o.km <= 20) || Math.abs(o.pl.lat) > 90 || Math.abs(o.pl.lon) > 180) throw new Error('waarde'); return o;
+}
+/* Zet de knikpunten op de eigen kaart en loop ze af. Geeft een bewaarde-route-record, of null als het niet past. */
+function rebuild(o, net, sh) {
+  if (!sh) return null;
+  const G = graph(net, o.bike), cell = 1e-4, grid = new Map(); for (let i = 0; i < net.n; i++) { if (G.off[i + 1] === G.off[i]) continue; const k = Math.floor(net.lat[i] / cell) * 1e6 + Math.floor(net.lon[i] / cell); const q = grid.get(k); if (q) q.push(i); else grid.set(k, [i]); }
+  const near = ([a, b]) => { const la = a / 1e6, lo = b / 1e6, r = Math.floor(la / cell), c = Math.floor(lo / cell); const L = []; for (let i = -1; i < 2; i++) for (let j = -2; j < 3; j++) for (const v of grid.get((r + i) * 1e6 + c + j) || []) { const d = Math.hypot((net.lat[v] - la) * net.ky, (net.lon[v] - lo) * net.kx); if (d < 12) L.push([d, v]); } L.sort((p, q) => p[0] - q[0]); return L.filter(q => q[0] < L[0][0] + 0.06).map(q => q[1]); };
+  const W = o.way.map(near); if (W.some(q => !q.length)) return null; const long = N => { let c = 0; for (let i = 1; i < N.length; i++) c += Math.hypot(net.X[N[i]] - net.X[N[i - 1]], net.Y[N[i]] - net.Y[N[i - 1]]); return c; };
+  const walk = first => { const N = [first]; for (let i = 1; i < W.length; i++) { const from = N[N.length - 1]; let b = null; for (const g of W[i]) { if (g === from) { b = [0, null]; break; } const R = reach(G, from, 6000, g); if (R.done.has(g) && (!b || R.D.get(g) < b[0])) { const p = [g]; while (p[0] !== from) p.unshift(R.P.get(p[0])); b = [R.D.get(g), p]; } } if (!b) return null; if (b[1]) N.push(...b[1].slice(1)); } return N; };
+  let N = null; for (const f of W[0]) { const q = walk(f); if (q && (!N || Math.abs(long(q) - o.length) < Math.abs(long(N) - o.length))) N = q; } if (!N) return null;
+  const ids = N.map(i => net.ids[i]); let start = null; if (o.start) { const A = near(o.start.a), B = near(o.start.b); let a = -1, b = -1; for (const p of A) for (const q of B) for (let k = G.off[p]; k < G.off[p + 1]; k++) if (G.to[k] === q) { a = p; b = q; } if (a < 0) for (const p of A) for (const q of B) for (let k = G.off[q]; k < G.off[q + 1]; k++) if (G.to[k] === p) { a = p; b = q; } if (a < 0) return null; start = { a: net.ids[a], b: net.ids[b], t: o.start.t }; } if (o.z0) ids.unshift(0); if (o.z1) ids.push(0);
+  return { area: o.area, name: o.name, created: new Date().toISOString(), done: false, map: '', shape: sh, mode: o.mode, km: o.km, balance: o.balance, free: o.free, prefs: { avoidRepeat: true, bike: o.bike }, pin: null, start, via: [], route: { ids, pl: o.pl, length: o.length, err: 0, score: 0 }, thumb: N.filter((_, i) => i % Math.max(1, Math.ceil(N.length / 110)) === 0 || i === N.length - 1).map(i => [Math.round(net.X[i]), Math.round(net.Y[i])]) };
+}
+return { encode, decode, rebuild };
 })();
 </script>
 <script>(() => {
@@ -2518,11 +2628,11 @@ function openSaved(rec, then) {
   S.job = job; S.results = [dress(r, job)]; S.labels = ['Bewaarde route']; S.sel = 0; S.status = 'done'; S.tooBig = false; userMoved = false; renderSheet(); showWork(); showResult(true); say(rec.name + ' geopend.'); if (then) then();
 }
 let undoDel = null;
-function openSavedList(edit) { stopIntro(); if (edit === undefined || !saved.length) loadSaved(); undoDel = null; savedMsg(null); renderSaved(edit); if (!$('dSaved').open) $('dSaved').showModal(); if (edit) { const i = $('savedList').querySelector('input[type=text]'); if (i) { i.focus(); i.select(); } } else $('dSaved').scrollTop = 0; }
+function openSavedList(edit) { stopIntro(); if (edit === undefined || !saved.length) loadSaved(); if (edit === undefined) { adopt(); bookTab(false); } undoDel = null; savedMsg(null); renderSaved(edit); if (!$('dSaved').open) $('dSaved').showModal(); if (edit) { const i = $('savedList').querySelector('input[type=text]'); if (i) { i.focus(); i.select(); } } else $('dSaved').scrollTop = 0; }
 function savedMsg(t, act) { const m = $('savedMsg'); m.textContent = ''; m.hidden = !t; if (!t) return; const s = document.createElement('span'); s.textContent = t; m.append(s); if (act) { const b = document.createElement('button'); b.textContent = act[0]; b.onclick = act[1]; m.append(b); } }
 const icon = d => { const v = cross.cloneNode(true); v.firstChild.setAttribute('d', d); return v; };
 function renderSaved(edit) {
-  const L = $('savedList'); L.textContent = ''; $('backup').disabled = !saved.length;
+  const L = $('savedList'); L.textContent = ''; $('backup').disabled = !saved.length && !runs.length;
   if (!saved.length) { const li = document.createElement('li'); li.style.display = 'block'; li.textContent = 'Nog niets bewaard. Zoek een route en klik op ‘Bewaar route’.'; L.append(li); return; }
   for (const q of saved) {
     const li = document.createElement('li'), th = document.createElement('button'), mid = document.createElement('div'), bt = document.createElement('div'), go = () => { $('dSaved').close(); openSaved(q); };
@@ -2530,7 +2640,7 @@ function renderSaved(edit) {
     if (edit === q.id) { const i = document.createElement('input'); i.type = 'text'; i.maxLength = 60; i.value = q.name; i.setAttribute('aria-label', 'Nieuwe naam'); let end = false; const fin = keep => { if (end) return; end = true; const v = i.value.trim(); if (keep && v) { q.name = v; storeSaved(); } renderSaved(); }; i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fin(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fin(false); } }); i.addEventListener('blur', () => fin(true)); mid.append(i); }
     else { const n = document.createElement('div'); n.className = 'nm'; n.textContent = q.name; mid.append(n); }
     const me = document.createElement('div'), ran = document.createElement('label'), cb = document.createElement('input'); me.className = 'sub num'; me.textContent = kmTxt(q.route.length) + ' km, vormscore ' + q.route.score + ', ' + new Date(q.created).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); mid.append(me);
-    ran.className = 'ran'; cb.type = 'checkbox'; cb.checked = q.done; cb.onchange = () => { q.done = cb.checked; storeSaved(); }; ran.append(cb, q.run && q.done ? 'Gelopen' + (q.run.date ? ' op ' + new Date(q.run.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' }) : '') + ', ' + kmTxt(q.run.m) + ' km in ' + clock(q.run.s) : 'Gelopen'); mid.append(ran); if (q.run && q.done) { const b = document.createElement('button'); b.className = 'lk'; b.textContent = 'Bekijk je loop'; b.setAttribute('aria-label', 'Bekijk je loop van ' + q.name); b.onclick = () => showRun(q.run, q.name); mid.append(b); }
+    ran.className = 'ran'; cb.type = 'checkbox'; cb.checked = q.done; cb.onchange = () => { q.done = cb.checked; storeSaved(); }; ran.append(cb, q.run && q.done ? 'Gelopen' + (q.run.date ? ' op ' + new Date(q.run.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' }) : '') + ', ' + kmTxt(q.run.m) + ' km in ' + clock(q.run.s) : 'Gelopen'); mid.append(ran); if (q.run && q.done) { const b = document.createElement('button'); b.className = 'lk'; b.textContent = 'Bekijk je loop'; b.setAttribute('aria-label', 'Bekijk je loop van ' + q.name); b.onclick = () => { const e = runs.find(r => r.date === q.run.date); showRun(e || { ...q.run, kind: 'route' }, q.name); }; mid.append(b); }
     bt.className = 'btns'; const o = document.createElement('button'), e = document.createElement('button'), d = document.createElement('button'); o.textContent = 'Open'; o.className = 'open2'; o.onclick = go;
     e.className = d.className = 'ic'; e.append(icon('M4 16l1-4 8.5-8.5 3 3L8 15z')); e.title = 'Naam wijzigen'; e.setAttribute('aria-label', q.name + ', naam wijzigen'); e.onclick = () => openSavedList(q.id);
     d.append(icon('M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11')); d.title = 'Verwijderen'; d.setAttribute('aria-label', q.name + ' verwijderen'); d.onclick = () => { const at = saved.indexOf(q); saved = saved.filter(z => z !== q); storeSaved(); renderSaved(); renderSheet(); savedMsg('‘' + q.name + '’ is verwijderd.', ['Ongedaan maken', () => { saved.splice(at, 0, q); storeSaved(); savedMsg(null); renderSaved(); renderSheet(); }]); };
@@ -2538,9 +2648,9 @@ function renderSaved(edit) {
   }
 }
 $('save').onclick = saveRoute; $('mine').onclick = () => openSavedList();
-$('backup').onclick = async () => { const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); const ok = await save(new Blob([JSON.stringify({ app: 'RouteArt', v: 1, routes: saved })], { type: 'application/json' }), 'RouteArt-back-up-' + day + '.json'); savedMsg(ok ? 'Back-up bewaard met ' + saved.length + (saved.length === 1 ? ' route.' : ' routes.') : 'De back-up kon niet worden bewaard.'); };
+$('backup').onclick = async () => { const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); const ok = await save(new Blob([JSON.stringify({ app: 'RouteArt', v: 1, routes: saved, runs })], { type: 'application/json' }), 'RouteArt-back-up-' + day + '.json'); savedMsg(ok ? 'Back-up bewaard met ' + saved.length + (saved.length === 1 ? ' route' : ' routes') + (runs.length ? ' en ' + runs.length + (runs.length === 1 ? ' loop.' : ' loops.') : '.') : 'De back-up kon niet worden bewaard.'); };
 $('restore').onclick = () => { $('backFile').value = ''; $('backFile').click(); };
-$('backFile').onchange = async () => { const f = $('backFile').files[0]; if (!f) return; let R = null; try { const j = JSON.parse(await f.text()); if (j && j.app === 'RouteArt' && Array.isArray(j.routes)) R = j.routes.slice(0, MAXSAVED).map(cleanSaved).filter(Boolean); } catch (_) {} if (!R || !R.length) { savedMsg('Dit is geen bruikbare RouteArt-back-up. Je lijst is niet veranderd.'); return; } const have = new Set(saved.map(q => q.id)), add = R.filter(q => !have.has(q.id)).slice(0, MAXSAVED - saved.length); saved = saved.concat(add); storeSaved(); renderSaved(); renderSheet(); savedMsg(add.length + (add.length === 1 ? ' route' : ' routes') + ' toegevoegd' + (R.length > add.length ? ', ' + (R.length - add.length) + ' stonden er al.' : '.')); };
+$('backFile').onchange = async () => { const f = $('backFile').files[0]; if (!f) return; let R = null, Q = []; try { const j = JSON.parse(await f.text()); if (j && j.app === 'RouteArt' && Array.isArray(j.routes)) { R = j.routes.slice(0, MAXSAVED).map(cleanSaved).filter(Boolean); if (Array.isArray(j.runs)) Q = j.runs.slice(0, MAXRUNS).map(cleanRun).filter(Boolean); } } catch (_) {} if (!R || !R.length && !Q.length) { savedMsg('Dit is geen bruikbare RouteArt-back-up. Je lijst is niet veranderd.'); return; } const have = new Set(saved.map(q => q.id)), add = R.filter(q => !have.has(q.id)).slice(0, MAXSAVED - saved.length); saved = saved.concat(add); storeSaved(); const hadR = new Set(runs.map(q => q.date)), more = Q.filter(q => !hadR.has(q.date)); if (more.length) { runs = runs.concat(more).sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, MAXRUNS); storeRuns(); } renderSaved(); renderSheet(); savedMsg(add.length + (add.length === 1 ? ' route' : ' routes') + (more.length ? ' en ' + more.length + (more.length === 1 ? ' loop' : ' loops') : '') + ' toegevoegd' + (R.length > add.length ? ', ' + (R.length - add.length) + ' stonden er al.' : '.')); };
 
 /* ================================================================== Bediening */
 const dateTxt = d => { const t = new Date(d); return isNaN(t) ? 'onbekende datum' : t.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
@@ -2684,13 +2794,97 @@ if (WEB) {
   $('areaMe').onclick = () => { $('dArea').close(); locate(p => { S.zone = null; startFrom(p); }, 1500); };
 }
 
+/* ================================================================== Loopboek en verzameling: alleen op dit apparaat */
+const RUNKEY = 'routeart.runs.v1', MAXRUNS = 500; let runs = [];
+const packLine = P => { let o = '', a = 0, b = 0; const put = v => { v = v < 0 ? ~(v << 1) : v << 1; while (v >= 32) { o += String.fromCharCode((32 | v & 31) + 63); v >>= 5; } o += String.fromCharCode(v + 63); }; for (const [x, y] of P) { const la = Math.round(x * 1e5), lo = Math.round(y * 1e5); put(la - a); put(lo - b); a = la; b = lo; } return o; };
+const unpackLine = t => { const P = []; let i = 0, a = 0, b = 0; const get = () => { let v = 0, s = 0, c; do { if (i >= t.length) return NaN; c = t.charCodeAt(i++) - 63; v |= (c & 31) << s; s += 5; } while (c >= 32); return v & 1 ? ~(v >> 1) : v >> 1; }; while (i < t.length) { a += get(); b += get(); if (!Number.isFinite(a + b)) break; P.push([a / 1e5, b / 1e5]); } return P; };
+/* Gps trilt: middel een beetje en laat punten weg die niets toevoegen */
+function tidy(P, eps) {
+  const n = P.length; if (n < 3) return P.slice(); const M = P.map((_, i) => { let x = 0, y = 0, w = 0; for (let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) { const g = 3 - Math.abs(i - j); x += P[j][0] * g; y += P[j][1] * g; w += g; } return i === 0 || i === n - 1 ? P[i] : [x / w, y / w]; });
+  const keep = new Uint8Array(n), st = [[0, n - 1]]; keep[0] = keep[n - 1] = 1; while (st.length) { const [a, b] = st.pop(), dx = M[b][0] - M[a][0], dy = M[b][1] - M[a][1], l = dx * dx + dy * dy; let m = eps, k = -1; for (let i = a + 1; i < b; i++) { const t = l ? clamp(((M[i][0] - M[a][0]) * dx + (M[i][1] - M[a][1]) * dy) / l, 0, 1) : 0, d = Math.hypot(M[i][0] - M[a][0] - t * dx, M[i][1] - M[a][1] - t * dy); if (d > m) { m = d; k = i; } } if (k > 0) { keep[k] = 1; st.push([a, k], [k, b]); } } return M.filter((_, i) => keep[i]);
+}
+const flat = P => { if (!P.length) return []; const la = P[0][0], kx = 111320 * Math.cos(la * Math.PI / 180); return P.map(q => [(q[1] - P[0][1]) * kx, (q[0] - la) * 111290]); };
+function cleanRun(o) {
+  if (!o || ![o.m, o.s].every(isNum) || o.m < 0 || o.s < 0 || isNaN(new Date(o.date))) return null; const q = { id: str(o.id, 40) || newId(), date: o.date, kind: o.kind === 'vrij' ? 'vrij' : 'route', name: str(o.name, 60) || 'Loop', shape: str(o.shape, 20), text: RouteShapes.clean(str(o.text, 5)), place: str(o.place, 60), m: o.m, s: o.s, cover: isNum(o.cover) ? clamp(o.cover, 0, 1) : 0 };
+  for (const k of ['mv', 'still', 'filled', 'guess', 'up', 'down', 'range', 'margin']) if (isNum(o[k]) && o[k] >= 0) q[k] = o[k]; q.splits = Array.isArray(o.splits) && o.splits.every(isNum) ? o.splits.slice(0, 60) : []; q.path = str(o.path, 60000); q.code = /^[A-Za-z0-9_-]{8,9000}$/.test(str(o.code, 9000)) ? o.code : ''; q.area = cleanArea(o.area) || undefined;
+  if (Array.isArray(o.th) && o.th.every(p => Array.isArray(p) && isNum(p[0]) && isNum(p[1]))) q.th = o.th.slice(0, 120).map(p => [p[0], p[1]]); return q;
+}
+function loadRuns() { try { const t = localStorage.getItem(RUNKEY); if (t) runs = JSON.parse(t).map(cleanRun).filter(Boolean); } catch (_) {} }
+function storeRuns() { try { localStorage.setItem(RUNKEY, JSON.stringify(runs)); return true; } catch (_) { return false; } }
+loadRuns();
+/* Loops die eerder bij een bewaarde route zijn gezet, horen ook in het boek */
+function adopt() { let n = 0; for (const q of saved) if (q.run && q.done && isNum(q.run.m) && !runs.some(r => r.date === q.run.date)) { const r = cleanRun({ ...q.run, date: q.run.date || q.created, kind: 'route', name: q.name, shape: q.shape.id, text: q.shape.text, area: q.area, place: q.area ? q.area.name : 'Groningen', th: q.thumb }); if (r) { runs.push(r); n++; } } if (n) { runs.sort((a, b) => new Date(b.date) - new Date(a.date)); storeRuns(); } }
+const fastest = q => { let b = Infinity; q.splits.forEach((v, i) => { b = Math.min(b, v - (i ? q.splits[i - 1] : 0)); }); return b; }, DONE = 0.8, lineOf = q => q.path ? flat(unpackLine(q.path)) : q.th || [];
+/* Welke vormen, letters en cijfers zijn echt gelopen? */
+function collected() { const M = new Map(), add = (k, q) => { const e = M.get(k) || { n: 0, q }; e.n++; M.set(k, e); }; for (const q of runs) if (q.kind === 'route' && q.cover >= DONE) { if (q.text) for (const c of new Set(q.text)) add('t' + c, q); else if (q.shape && q.shape !== 'schets') add(q.shape, q); } return M; }
+
+const statBox = (G, t, v, unit) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = t; b.textContent = v; if (unit) { const s = document.createElement('small'); s.textContent = ' ' + unit; b.append(s); } d.append(a, b); G.append(d); };
+const dayTxt = (d, long) => new Date(d).toLocaleDateString('nl-NL', long ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' });
+let allRuns = false;
+function renderBook() {
+  const G = $('bkTot'), m = runs.reduce((a, q) => a + q.m, 0), C = collected(), fast = Math.min(Infinity, ...runs.map(fastest)), drawn = runs.filter(q => q.kind === 'vrij' || q.cover >= DONE).length; G.textContent = '';
+  statBox(G, 'Loops', nl(runs.length, 0)); statBox(G, 'Afstand', m >= 1e5 ? nl(m / 1000, 0) : nl(m / 1000, 1), 'km'); statBox(G, 'Tekeningen af', nl(drawn, 0)); statBox(G, 'Snelste km', Number.isFinite(fast) ? clock(fast) : '–', Number.isFinite(fast) ? '/km' : '');
+  const L = $('bkRuns'); L.textContent = ''; $('bkNone').hidden = runs.length > 0; const show = allRuns ? runs : runs.slice(0, 4);
+  for (const q of show) { const li = document.createElement('li'), b = document.createElement('button'), d = document.createElement('div'), n = document.createElement('b'), s = document.createElement('small'), P = lineOf(q); b.append(P.length > 1 ? thumb(P) : document.createElement('span')); n.textContent = q.name; s.className = 'num'; s.textContent = dayTxt(q.date) + ', ' + kmTxt(q.m) + ' km, ' + pace(q.m, q.mv || q.s) + ' per km'; d.append(n, s); b.append(d); b.onclick = () => showRun(q, q.name); li.append(b); L.append(li); }
+  $('bkMore').hidden = runs.length <= 4; $('bkMore').textContent = allRuns ? 'Toon minder' : 'Toon alle ' + runs.length + ' loops';
+  const grid = (el, items) => { el.textContent = ''; for (const [key, name, P, make] of items) { const e = C.get(key), b = document.createElement('button'); b.className = e ? 'got' : ''; b.append(shapeSvg(P)); if (e && e.n > 1) { const i = document.createElement('i'); i.textContent = e.n + '×'; b.append(i); } b.setAttribute('aria-label', name + (e ? ', ' + e.n + ' keer gelopen' : ', nog niet gelopen') + '. Kies deze vorm'); b.title = name; b.onclick = () => { $('dSaved').close(); setShape(make()); if (phone.matches) note(name + ' gekozen.' + (e ? '' : ' Loop hem uit en hij komt in je verzameling.')); }; el.append(b); } };
+  grid($('bkShapes'), RouteShapes.map(s => [s.id, s.name, s.pts, () => example(s.id)])); grid($('bkChars'), RouteShapes.chars.map(c => ['t' + c, (/\d/.test(c) ? 'Cijfer ' : 'Letter ') + c, RouteShapes.text(c, true).pts, () => textShape(c)]));
+  const a = RouteShapes.filter(s => C.has(s.id)).length, l = RouteShapes.chars.filter(c => C.has('t' + c)).length; $('bkCount').textContent = a + ' van ' + RouteShapes.length + ' vormen gelopen'; $('bkCount2').textContent = l + ' van ' + RouteShapes.chars.length + ' letters en cijfers';
+}
+function bookTab(on) { $('vBook').hidden = !on; $('vRoutes').hidden = on; $('sgBook').setAttribute('aria-pressed', on); $('sgRoutes').setAttribute('aria-pressed', !on); if (on) { allRuns = false; renderBook(); } $('dSaved').scrollTop = 0; }
+$('sgBook').onclick = () => bookTab(true); $('sgRoutes').onclick = () => bookTab(false); $('bkMore').onclick = () => { allRuns = !allRuns; renderBook(); };
+
+/* ================================================================== Deelplaatje */
+const PIC = { w: 1080, h: 1350 }; let pic = null, picStyle = 'kaart', picJob = 0;
+async function drawPic(q, style) {
+  const { w, h } = PIC, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), dark = style === 'donker', bg = dark ? '#162226' : '#F5F3EC', ink = dark ? '#F5F3EC' : '#162226', soft = dark ? '#A9B3B2' : '#5B6567', f = '"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif', mh = 985;
+  x.fillStyle = bg; x.fillRect(0, 0, w, h); const LL = q.path ? unpackLine(q.path) : []; let m = null, P;
+  if (style === 'kaart' && LL.length > 1) { const has = n => LL.every(p => p[0] > n.bbox[0] && p[0] < n.bbox[2] && p[1] > n.bbox[1] && p[1] < n.bbox[3]); m = has(net) ? map : has(embedded.net) ? embedded : loadedAreas.find(a => has(a.net)) || null; if (!m && WEB) { try { const mid = LL[LL.length >> 1]; m = await fetchArea(q.area || { name: q.place, la: Math.round(mid[0] * 200) / 200, lo: Math.round(mid[1] * 200) / 200 }, () => {}); loadedAreas.unshift(m); loadedAreas.length = Math.min(2, loadedAreas.length); if (!has(m.net)) m = null; } catch (_) { m = null; } } }
+  if (m) P = LL.map(p => [(p[1] - m.net.lonC) * m.net.kx, (p[0] - m.net.latC) * m.net.ky]); else P = lineOf(q);
+  if (P.length > 1) {
+    const b = bounds(P), z = Math.min((w - 200) / Math.max(40, b.x1 - b.x0), (mh - 210) / Math.max(40, b.y1 - b.y0), 1.6), v = { z, x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 }, L = new Path2D(); P.forEach((p, i) => i ? L.lineTo(p[0], -p[1]) : L.moveTo(p[0], -p[1]));
+    if (m) { drawMap(x, m, { ...v, z: z / 1.35 }, w / 1.35, mh / 1.35, 1.35, false); }
+    world(x, v, w, mh, 1); x.lineJoin = x.lineCap = 'round'; if (m) { x.strokeStyle = '#FFFEFA'; x.lineWidth = 21 / z; x.stroke(L); } x.strokeStyle = RED; x.lineWidth = (m ? 12 : 15) / z; x.stroke(L); x.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = bg; x.fillRect(0, mh, w, h - mh); if (m) { x.fillStyle = ink; x.fillRect(0, mh, w, 2); } x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.fillStyle = ink;
+  let fs = 84; do { x.font = '700 ' + fs + 'px ' + f; fs -= 4; } while (fs > 40 && x.measureText(q.name).width > w - 120); let nm = q.name; while (x.measureText(nm).width > w - 120 && nm.length > 4) nm = nm.slice(0, -2).trimEnd() + '…'; x.fillText(nm, 60, mh + 98);
+  x.font = '400 29px ' + f; x.fillStyle = soft; x.fillText((style === 'kaart' && q.place ? q.place + ', ' : '') + dayTxt(q.date), 60, mh + 144);
+  const mv = q.mv || q.s; [['Afstand', kmTxt(q.m), 'km'], ['Tempo', pace(q.m, mv), '/km'], ['Tijd', clock(q.s), '']].forEach(([t, v, u], i) => { const X = 60 + i * 340; x.fillStyle = soft; x.font = '400 26px ' + f; x.fillText(t, X, mh + 212); x.fillStyle = ink; x.font = '700 62px ' + f; x.fillText(v, X, mh + 272); const a = x.measureText(v).width; if (u && v !== '–') { x.font = '600 28px ' + f; x.fillText(u, X + a + 9, mh + 272); } });
+  x.font = '400 19px ' + f; x.fillStyle = soft; if (m) x.fillText('Kaart © OpenStreetMap contributors, ODbL', 60, h - 34); x.textAlign = 'right'; x.font = '700 25px ' + f; x.fillStyle = ink; x.fillText('outeArt', w - 60, h - 34); const lw = x.measureText('outeArt').width; x.fillStyle = RED; x.fillText('R', w - 60 - lw, h - 34); return c;
+}
+async function renderPic() { const id = ++picJob, q = pic; if (!q) return; pic.blob = null; $('shGo').disabled = true; for (const b of document.querySelectorAll('#shStyle button')) b.setAttribute('aria-pressed', b.dataset.st === picStyle); $('shHint').textContent = picStyle === 'kaart' ? 'Op de kaart is te zien waar je liep. Wil je dat niet laten zien, kies dan Licht of Donker.' : 'Alleen de lijn, zonder kaart en plaats.'; const c = await drawPic(q, picStyle); if (id !== picJob) return; $('shImg').src = c.toDataURL('image/jpeg', 0.85); c.toBlob(b => { if (id === picJob && b) { pic.blob = b; $('shGo').disabled = false; } }, 'image/png'); }
+function openPic(q) { pic = { ...q, blob: null }; $('shImg').alt = 'Voorbeeld van je deelplaatje: ' + q.name; $('shMsg').textContent = ''; $('dShare').showModal(); renderPic(); }
+for (const b of document.querySelectorAll('#shStyle button')) b.onclick = () => { picStyle = b.dataset.st; renderPic(); };
+$('shGo').onclick = async () => { if (!pic || !pic.blob) return; const ok = await save(pic.blob, 'RouteArt-' + pic.date.slice(0, 10) + '-' + plainName(pic.name) + '.png'); $('shMsg').textContent = ok ? '' : 'Bewaren is hier niet gelukt.'; };
+
+/* ================================================================== Route delen met een link */
+const SITE = () => location.href.split('#')[0];
+const linkShape = o => o.text ? (() => { const g = RouteShapes.text(o.text, o.mode === 'loop'); return g && { id: 'tekst', name: g.name, text: g.text, loop: o.mode === 'loop', need: textKm(g.pts), pts: onPad(g.pts) }; })() : o.id ? RouteShapes.some(s => s.id === o.id) ? example(o.id) : null : { id: 'schets', name: o.title || 'Schets', pts: o.pts };
+const codeFor = r => { const known = findSaved(r); return RouteLink.encode(makeRec(r, known ? known.name : r.job.name + ' ' + kmTxt(r.length) + ' km'), net); };
+async function shareRoute() {
+  if (!ready()) return; stopIntro(); const r = cur(); let url; try { url = SITE() + '#r=' + codeFor(r); } catch (_) { note('Van deze route kon geen link worden gemaakt.'); return; }
+  const d = { title: 'RouteArt', text: 'Loop je mee? ' + r.job.name + ', ' + kmTxt(r.length) + ' km door ' + place() + '.', url };
+  if (navigator.share && navigator.maxTouchPoints > 0) { try { await navigator.share(d); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); note('Link gekopieerd. Plak hem in een bericht. Wie hem opent, ziet precies deze route.', [['Sluiten', () => note(null)]]); } catch (_) { $('lkIn').value = url; $('dLink').showModal(); $('lkIn').select(); }
+}
+/* Gedeelde route openen: eerst de goede kaart, dan de knikpunten erop leggen */
+async function openCode(code, then) {
+  let o; try { o = RouteLink.decode(code); } catch (_) { note('Deze link is niet compleet. Vraag of je hem nog eens krijgt.', [['Sluiten', () => note(null)]]); return false; }
+  const a = o.area ? cleanArea(o.area) : HOME; if (!a) return false; if (!(o.area ? sameArea(map.area, a) : map.embedded)) { if (!await openArea(a, { quiet: true, then: () => {} })) return false; }
+  const rec = RouteLink.rebuild(o, net, linkShape(o)), c = rec && cleanSaved({ ...rec, area: map.area }); if (!c) { note('Deze route past niet meer op de kaart van nu.', [['Sluiten', () => note(null)]]); return false; }
+  openSaved(c, () => { if (then) then(c); }); return true;
+}
+function openHash() { const m = /^#r=([A-Za-z0-9_-]+)$/.exec(location.hash); if (!m) return null; try { history.replaceState(null, '', SITE()); } catch (_) {} if (run) return null; document.querySelectorAll('dialog[open]').forEach(d => d.close()); return openCode(m[1], c => note('Gedeelde route: ' + c.name + '. Tik op Loop route om hem te lopen.', [['Bewaar', () => { note(null); saveRoute(); }], ['Sluiten', () => note(null)]])); }
+if (WEB) { document.documentElement.classList.add('web'); $('shareR').hidden = false; $('shareR').onclick = shareRoute; addEventListener('hashchange', openHash); $('lkIn').onfocus = () => $('lkIn').select(); }
+
 /* ================================================================== Route lopen: live positie, afslagen, stem */
 const NAV = RouteNav, LOOPKEY = 'routeart.loop.v1', iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const clock = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), q = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + q : m + ':' + q; };
 const spokenPace = s => { const m = Math.floor(Math.round(s) / 60), q = Math.round(s) % 60; return m + (m === 1 ? ' minuut' : ' minuten') + (q ? ' en ' + q + (q === 1 ? ' seconde' : ' seconden') : '') + ' per kilometer.'; };
 const pace = (m, s) => m > 60 && s > 20 ? clock(s / m * 1000) : '–';
 const ARROW = { turn: 'M13 43V24a9 9 0 0 1 9-9h16M29 5l10 10-10 10', sharp: 'M12 43V14l22 20M36 19v16H20', keep: 'M17 43V30L34 13M20 12h15v15', uturn: 'M13 43V18a9.5 9.5 0 0 1 19 0v17M22 26l10 10 10-10', jog: 'M12 43V28h20V8M22 17L32 7l10 10', finish: 'M14 43V7h23l-7 9 7 9H14', ahead: 'M24 43V7M12 19L24 7l12 12' };
-const toXY = c => ({ x: (c.longitude - net.lonC) * net.kx, y: (c.latitude - net.latC) * net.ky, acc: c.accuracy });
+const toXY = c => { const n = run && run.proj || net; return { x: (c.longitude - n.lonC) * n.kx + (n.dx || 0), y: (c.latitude - n.latC) * n.ky, acc: c.accuracy }; };
+const toGeo = (x, y) => { const n = run && run.proj || net; return [n.latC + y / n.ky, n.lonC + (x - (n.dx || 0)) / n.kx]; };
 const onMap = (p, m) => p.x > net.minX - m && p.x < net.maxX + m && p.y > net.minY - m && p.y < net.maxY + m;
 let plan0 = null;
 function openRun() {
@@ -2711,18 +2905,24 @@ async function stayAwake() { if (!run || run.sim) return; run.awake = false; try
 function startRun(live, session) {
   if (!ready()) return; if ($('dRun').open) $('dRun').close(); const r = cur(); if (picking) setPicking(false); gizmo = false; showMode(); compare(false); reveal = null; fly = null; note(null);
   const R0 = plan0 && plan0.xy === r.xy ? plan0 : NAV.plan(E, net, map.raw, r, r.xy);
-  run = { r, R0, f: NAV.follow(R0), live, sim: live ? null : NAV.runner(R0, { speed: 2.9, noise: 2.5 }), voice: $('drVoice').checked, pos: null, show: null, turn: 0, turnShow: 0, north: false, free: false, z: 1.45, track: [], log: RunLog.create(session && session.log), sieve: RunLog.sieve(), u: null, t0: 0, at: performance.now(), lastFix: performance.now(), rec: makeRec(r, freeName(r)), awake: true, saved: 0 };
-  if (session) { run.f.resume(session.p, session.begin, session.bins, session.at / 1000); run.track = session.track; run.t0 = session.t0; }
-  document.body.classList.add('nav'); $('nav').hidden = false; $('nVoice').setAttribute('aria-pressed', run.voice); $('nNorth').setAttribute('aria-pressed', false); $('nStop').classList.remove('sure'); stopTxt('Stop'); $('navBack').hidden = true; pocket(false);
+  run = { r, R0, f: NAV.follow(R0), live, sim: live ? null : NAV.runner(R0, { speed: 2.9, noise: 2.5 }), voice: $('drVoice').checked, pos: null, show: null, turn: 0, turnShow: 0, north: false, free: false, z: 1.45, track: [], log: RunLog.create(session && session.log), sieve: RunLog.sieve(), u: null, t0: 0, at: performance.now(), lastFix: performance.now(), rec: makeRec(r, freeName(r)), awake: true, saved: 0, name: r.job.name, place: place(), area: map.area };
+  if (live) { try { run.code = codeFor(r); } catch (_) {} }
+  if (session) { run.f.resume(session.p, session.begin, session.bins, session.at / 1000); run.track = session.track; run.t0 = session.t0; const e = run.track[run.track.length - 1]; if (e) run.log.xy = [e[0], e[1]]; }
+  showNav(false);
   const p = NAV.at(R0, 0); view.z = run.z; view.x = p[0]; view.y = p[1]; runSize(); navText(null); stats();
   speak(live ? (session ? 'We gaan verder.' : r.closed ? 'Loop naar de route, dan begin ik vanzelf.' : 'Loop naar het beginpunt.') : 'Proefloop. Zo klinkt het onderweg.', true);
   if (live) { watchMe(); stayAwake(); }
   else { run.simT = Date.now() / 1000; run.tick = setInterval(() => { if (!run || document.hidden) return; const s = run.sim.step(1); onFix({ ...s, t: s.t }); }, 330); }
   run.sec = setInterval(() => { stats(); warn(); }, 1000); stage.focus({ preventScroll: true });
 }
+function showNav(open) {
+  document.body.classList.add('nav'); $('nav').hidden = false; $('nVoice').setAttribute('aria-pressed', run.voice); $('nNorth').setAttribute('aria-pressed', run.north); $('nStop').classList.remove('sure'); stopTxt('Stop'); $('navBack').hidden = true; pocket(false); $('navArrow').parentNode.classList.remove('line');
+  $('nL1').textContent = open ? 'Tijd' : 'Te gaan'; $('nL2').textContent = open ? 'Gem. tempo' : 'Tijd'; $('nL3').textContent = open ? 'Tempo nu' : 'Gem. tempo';
+}
+const noLoc = again => note('RouteArt mag je locatie niet zien.' + (iOS ? ' Ga naar Instellingen, Privacy en beveiliging, Locatievoorzieningen, Safari-websites en kies ‘Tijdens gebruik’ met ‘Exacte locatie’ aan.' + (standalone ? ' Lukt het dan nog niet, open RouteArt dan in Safari zelf.' : '') : ' Sta locatie toe voor deze site in je browser.'), [['Probeer opnieuw', () => { note(null); again(); }]]);
 function watchMe() { if (run.watch !== undefined) navigator.geolocation.clearWatch(run.watch); run.watch = navigator.geolocation.watchPosition(g => { const c = g.coords, v = a => a === null || a === undefined ? NaN : a; const now = Date.now(), at = Math.abs(g.timestamp - now) < 4000 ? g.timestamp : now, t = Math.max(run && run.now ? run.now + 0.001 : 0, at / 1000); if (run) onFix({ ...toXY(c), t, speed: v(c.speed), alt: v(c.altitude), altAcc: v(c.altitudeAccuracy) }); }, noGps, { enableHighAccuracy: true, maximumAge: 1000, timeout: 25000 }); }
 function noGps(e) {
-  if (!run) return; if (e.code === 1) { endRun(); note('RouteArt mag je locatie niet zien.' + (iOS ? ' Ga naar Instellingen, Privacy en beveiliging, Locatievoorzieningen, Safari-websites en kies ‘Tijdens gebruik’ met ‘Exacte locatie’ aan.' + (standalone ? ' Lukt het dan nog niet, open RouteArt dan in Safari zelf.' : '') : ' Sta locatie toe voor deze site in je browser.'), [['Probeer opnieuw', () => { note(null); openRun(); }]]); }
+  if (!run) return; if (e.code === 1) { const o = run.open; endRun(); noLoc(o ? openFree : openRun); }
   else { run.noFix = true; warn(); }
 }
 function onFix(q) {
@@ -2732,12 +2932,13 @@ function onFix(q) {
     const T = run.track, l = T[T.length - 1], d = l ? Math.hypot(q.x - l[0], q.y - l[1]) : 0; if (!((q.acc || 8) > 65) && (!l || d > Math.max(5, Math.min(20, (q.acc || 8) * 0.5)))) T.push([q.x, q.y, now, Number.isFinite(q.alt) && q.altAcc > 0 && q.altAcc <= 30 ? Math.round(q.alt * 10) / 10 : null]);
     for (const k of run.log.add(q, u)) { const L = run.log, last = L.splits[k - 1] - (k > 1 ? L.splits[k - 2] : 0); extra.push(k + ' kilometer. ' + spokenPace(last) + (k > 1 ? ' Gemiddeld ' + spokenPace(L.splits[k - 1] / k) : '')); }
   }
-  if (u.mode === 'on') run.turn = u.course; else if (u.mode === 'off' && u.target) { const m = run.track.slice(-3); if (m.length > 1) run.turn = NAV.bearing(m[0], m[m.length - 1]); }
+  if (u.mode === 'on') run.turn = u.course; else if (u.mode === 'off' && u.target || run.open) { const m = run.track.slice(-3); if (m.length > 1) run.turn = NAV.bearing(m[0], m[m.length - 1]); }
   if (u.say.length) { speak(u.say.join(' ')); say(u.say.join(' ')); } for (const s of extra) speak(s, true);
   run.at = performance.now(); navText(u); stats(); warn(); dirty(); if (run.live && run.t0 && performance.now() - run.saved > 8000) keepLoop();
   if (u.mode === 'done') { const done = run; setTimeout(() => { if (run === done) finish2(true); }, 900); if (run.watch !== undefined) { navigator.geolocation.clearWatch(run.watch); run.watch = undefined; } clearInterval(run.tick); }
 }
 function navText(u) {
+  if (run.open) return freeText(u);
   const A = $('navArrow'), set = (d, t) => { A.setAttribute('d', d); A.setAttribute('transform', t || ''); }, dist = m => { $('navDist').textContent = m === null ? '' : m >= 1000 ? nl(m / 1000, 1) + ' km' : nl(Math.max(0, Math.round(m / 10) * 10), 0) + ' m'; }, put = (a, b) => { $('navDo').textContent = a; $('navThen').textContent = b || ''; }, flip = a => a < 0 ? 'translate(48 0) scale(-1 1)' : '';
   $('nav').classList.toggle('off', !!u && u.mode === 'off');
   if (!u) { set(ARROW.ahead); dist(null); put('Je positie zoeken…', 'Dit kan buiten even duren.'); return; }
@@ -2749,7 +2950,7 @@ function navText(u) {
   set(ARROW[c.kind], flip(c.a)); put(NAV.cap(NAV.action(c)) + (NAV.place(c) ? ', ' + NAV.place(c) : ''), u.then && u.then.d - c.end < 120 ? 'daarna ' + NAV.action(u.then) : '');
 }
 const elapsed = () => !run.t0 ? 0 : run.sim ? run.now - run.t0 : Date.now() / 1000 - run.t0;
-function stats() { if (!run) return; const small = (id, a, b) => { const e = $(id); e.textContent = a; if (b) { const s = document.createElement('small'); s.textContent = ' ' + b; e.append(s); } }, u = run.u, t = elapsed(); small('nLeft', kmTxt(u && u.mode !== 'wait' ? u.left : run.R0.L), 'km'); small('nTime', clock(t)); small('nPace', pace(run.log.m, run.log.mv), pace(run.log.m, run.log.mv) !== '–' ? '/km' : ''); }
+function stats() { if (!run) return; const small = (id, a, b) => { const e = $(id); e.textContent = a; if (b) { const s = document.createElement('small'); s.textContent = ' ' + b; e.append(s); } }, u = run.u, t = elapsed(); if (run.open) { const v = u && run.t0 && !run.log.idle ? u.v : 0; small('nLeft', clock(t)); small('nTime', pace(run.log.m, run.log.mv), pace(run.log.m, run.log.mv) !== '–' ? '/km' : ''); small('nPace', v > 0.8 ? clock(Math.round(1000 / v / 5) * 5) : '–', v > 0.8 ? '/km' : ''); return; } small('nLeft', kmTxt(u && u.mode !== 'wait' ? u.left : run.R0.L), 'km'); small('nTime', clock(t)); small('nPace', pace(run.log.m, run.log.mv), pace(run.log.m, run.log.mv) !== '–' ? '/km' : ''); }
 function warn() { if (!run) return; const late = run.live && performance.now() - run.lastFix > 14000, t = run.noFix || late ? 'Geen gps-signaal. Ga even in de open lucht staan.' : run.u && run.u.weak ? 'Zwak gps-signaal, let zelf goed op.' : run.live && !run.awake && !(run.lock && !run.lock.released) ? 'Je scherm kan uitgaan. Zet ‘Automatisch slot’ op je iPhone op ‘Nooit’ tijdens het lopen.' : ''; $('navWarn').textContent = t; $('navWarn').hidden = !t; }
 
 /* Kaart met jou in beeld; de looprichting wijst omhoog */
@@ -2766,7 +2967,7 @@ function drawMe(p, heading) {
 }
 let frameAt = 0;
 function drawRun(now) {
-  const dt = Math.min(0.1, Math.max(0.001, (now - frameAt) / 1000)); frameAt = now; const u = run.u, R = run.f.R; let move = false;
+  const dt = Math.min(0.1, Math.max(0.001, (now - frameAt) / 1000)); frameAt = now; const u = run.u, R = run.f.R, open = run.open; let move = false;
   if (run.pos) {
     const k = calm.matches ? 1 : 1 - Math.exp(-dt * 7), dx = run.pos.x - run.show.x, dy = run.pos.y - run.show.y; run.show.x += dx * k; run.show.y += dy * k; if (Math.hypot(dx, dy) * view.z > 0.6) move = true;
     if (!run.free) {
@@ -2776,8 +2977,9 @@ function drawRun(now) {
       spin.style.transform = 'rotate(' + (-run.turnShow).toFixed(2) + 'deg)';
     } else spin.style.transform = 'none';
   }
-  octx.setTransform(dpr, 0, 0, dpr, 0, 0); octx.clearRect(0, 0, W, H); const p = u && u.mode !== 'wait' ? u.p : 0, live = u && u.mode !== 'wait', w = routeW(view.z), P = (a, b) => { const q = new Path2D(), s = NAV.at(R, a), e = NAV.at(R, b); q.moveTo(s[0], -s[1]); for (let i = s[2] + 1; i <= e[2]; i++) q.lineTo(R.xy[i][0], -R.xy[i][1]); q.lineTo(e[0], -e[1]); return q; };
+  octx.setTransform(dpr, 0, 0, dpr, 0, 0); octx.clearRect(0, 0, W, H); const p = u && u.mode !== 'wait' ? u.p : 0, live = !open && u && u.mode !== 'wait', w = routeW(view.z), P = (a, b) => { const q = new Path2D(), s = NAV.at(R, a), e = NAV.at(R, b); q.moveTo(s[0], -s[1]); for (let i = s[2] + 1; i <= e[2]; i++) q.lineTo(R.xy[i][0], -R.xy[i][1]); q.lineTo(e[0], -e[1]); return q; };
   world(octx, view, W, H, dpr); octx.lineJoin = octx.lineCap = 'round';
+  if (open) { drawTrack(); octx.setTransform(dpr, 0, 0, dpr, 0, 0); if (run.track.length) dot(run.track[0][0], run.track[0][1], 7, INK, '#FFFEFA'); if (run.pos) drawMe({ ...run.show, acc: run.pos.acc }, run.track.length > 1 ? run.turn : null); return move; }
   if (live && p > 1) { octx.strokeStyle = 'rgba(110,104,98,.55)'; octx.lineWidth = w * 0.7 / view.z; octx.stroke(P(0, p)); }
   // Wat straks komt is lichter dan de eerstvolgende 220 meter, zodat kruisende stukken je niet in de war brengen
   const end = live ? Math.min(R.L, p + 220) : R.L; if (live && end < R.L) { octx.strokeStyle = '#FBC4B4'; octx.lineWidth = w / view.z; octx.stroke(P(end, R.L)); } strokeRoute(octx, P(p, end), view.z, 1, 1.15);
@@ -2795,26 +2997,41 @@ function stopTracking() { pocket(false); if (run.watch !== undefined) navigator.
 function endRun() { if (!run) return; stopTracking(); try { speechSynthesis.cancel(); } catch (_) {} run = null; document.body.classList.remove('nav'); $('nav').hidden = true; spin.style.cssText = ''; MARGIN = 0.22; turnNow = 0; drawn = null; userMoved = false; over.className = ''; resize(); renderBase(); showResult(false); }
 let last = null;
 function finish2(done) {
-  const u = run.u, begun = !!run.t0; last = { sim: !!run.sim, rec: run.rec, r: run.r, track: run.track, stats: { ...run.log.end(), cover: run.f.coverage }, date: new Date().toISOString(), name: run.r.job.name, epoch: run.live }; dropLoop(); const spoken = done && run.voice; if (spoken) { const v = run; v.voice = false; } const keep = 'speechSynthesis' in window && spoken; stopTracking(); run = null; document.body.classList.remove('nav'); $('nav').hidden = true; spin.style.cssText = ''; MARGIN = 0.22; turnNow = 0; drawn = null; userMoved = false; over.className = ''; resize(); renderBase(); showResult(false); if (!keep) try { speechSynthesis.cancel(); } catch (_) {}
-  if (!begun) return; Object.assign(last.stats, { date: last.date }); showRun(last.stats, last.name, done ? 'Klaar! Je tekening is af.' : 'Gestopt', last.sim);
+  const begun = !!run.t0, sim = !!run.sim, R = run, ll = run.track.map(q => [...toGeo(q[0], q[1]), q[2], q[3]]), stats = { ...run.log.end(), cover: run.open ? 0 : run.f.coverage }; dropLoop(); const spoken = done && run.voice; if (spoken) run.voice = false; stopTracking(); run = null;
+  document.body.classList.remove('nav'); $('nav').hidden = true; spin.style.cssText = ''; MARGIN = 0.22; turnNow = 0; drawn = null; userMoved = false; over.className = ''; resize(); renderBase(); showResult(false); if (!spoken) try { speechSynthesis.cancel(); } catch (_) {}
+  if (!begun) return; const o = { kind: R.open ? 'vrij' : 'route', name: R.name, stats, ll, date: new Date().toISOString(), place: R.place, area: R.area, code: R.code, r: R.r, shape: R.r ? R.r.job.shapeId : '', text: R.r ? R.r.job.text : '' };
+  addRun(o, R.open ? 'Goed gelopen!' : done ? 'Klaar! Je tekening is af.' : 'Gestopt', sim);
+}
+/* Elke echte loop gaat vanzelf in het loopboek; weggooien kan daarna */
+function addRun(o, title, sim) {
+  const F = flat(o.ll.map(q => [q[0], q[1]])), T = tidy(F, 1.5), a = o.ll[0], back = p => a ? [a[0] + p[1] / 111290, a[1] + p[0] / (111320 * Math.cos(a[0] * Math.PI / 180))] : [0, 0];
+  const q = cleanRun({ ...o.stats, kind: o.kind, name: o.name, date: o.date, place: o.place, area: o.area, code: o.code, shape: o.shape, text: o.text, path: packLine(T.map(back)) }); last = { q, ll: o.ll, sim }; let msg = '';
+  if (!sim && q.m >= 50) { loadRuns(); runs.unshift(q); runs.length = Math.min(runs.length, MAXRUNS); msg = storeRuns() ? 'Bewaard bij Mijn routes, onder Verzameling.' : 'Bewaren lukt niet in deze browser. Bewaar je loop als GPX.'; if (o.r) { loadSaved(); const z = findSaved(o.r); if (z) { z.done = true; z.run = { ...o.stats, date: o.date }; storeSaved(); renderSheet(); } } }
+  else if (!sim) msg = 'Te kort om te bewaren.'; showRun(q, q.name, title, sim, msg);
 }
 /* Overzicht van een loop: meteen na afloop, of later vanuit Mijn routes */
-function showRun(q, name, title, sim) {
-  const fresh = title !== undefined, mv = isNum(q.mv) && q.mv > 0 ? q.mv : q.s, G = $('ddGrid'), add = (t, v, unit) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = t; b.textContent = v; if (unit) { const s = document.createElement('small'); s.textContent = ' ' + unit; b.append(s); } d.append(a, b); G.append(d); };
-  $('ddT').textContent = fresh ? title : name; $('ddTxt').textContent = (fresh ? name + '. ' : q.date ? new Date(q.date).toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '. ' : '') + 'Je liep ' + nl(q.cover * 100, 0) + '% van de tekening.';
-  const P = pace(q.m, mv), high = isNum(q.up); G.textContent = ''; add('Afstand', kmTxt(q.m), 'km'); add('Gemiddeld tempo', P, P === '–' ? '' : '/km'); add('Tijd', clock(q.s)); add('Hoogtemeters', high ? '± ' + nl(q.up, 0) : '–', high ? 'm' : '');
+function showRun(q, name, title, sim, msg) {
+  const fresh = title !== undefined, mv = isNum(q.mv) && q.mv > 0 ? q.mv : q.s, G = $('ddGrid'), own = q.kind === 'vrij', P0 = lineOf(q), P = pace(q.m, mv), high = isNum(q.up), kept = runs.includes(q); shown = q;
+  $('ddT').textContent = fresh ? title : name; $('ddTxt').textContent = (fresh ? own ? '' : name + '. ' : q.date ? dayTxt(q.date, true) + '. ' : '') + (own ? '' : 'Je liep ' + nl(q.cover * 100, 0) + '% van de tekening.'); $('ddTxt').hidden = !$('ddTxt').textContent;
+  $('ddLine').textContent = ''; $('ddLine').hidden = P0.length < 2; if (P0.length > 1) $('ddLine').append(thumb(P0)); $('ddNameRow').hidden = !(own && kept); $('ddName').value = q.name === 'Vrije loop' ? '' : q.name;
+  G.textContent = ''; statBox(G, 'Afstand', kmTxt(q.m), 'km'); statBox(G, 'Gemiddeld tempo', P, P === '–' ? '' : '/km'); statBox(G, 'Tijd', clock(q.s)); statBox(G, 'Hoogtemeters', high ? '± ' + nl(q.up, 0) : '–', high ? 'm' : '');
   const N = []; if (isNum(q.margin) && q.m > 200) N.push('Gemeten: ' + nl(q.m, 0) + ' m, marge ongeveer ' + nl(Math.ceil(q.margin / 10) * 10, 0) + ' m. In je tempo is dat ' + nl(Math.max(1, Math.round(q.margin / q.m * mv / q.m * 1000)), 0) + ' s per km.'); if (q.m > 60 && mv > 20) N.push('Gemiddeld ' + nl(q.m / mv * 3.6, 1) + ' km/u.'); if (q.still >= 15) N.push(clock(q.still) + ' stilgestaan, dat telt niet mee in je tempo.');
   if (high) N.push('Hoogte volgens je telefoon, geschat: ' + nl(q.up, 0) + ' m omhoog, ' + nl(q.down || 0, 0) + ' m omlaag, ' + nl(q.range || 0, 0) + ' m tussen hoogste en laagste punt.'); else if (!sim && mv > 60) N.push('Je telefoon gaf geen bruikbare hoogte door.');
-  if (q.filled >= 30) N.push((q.filled >= 1000 ? kmTxt(q.filled) + ' km' : mTxt(q.filled)) + ' is aangevuld langs de route, omdat er even geen gps was.'); $('ddNote').textContent = N.join('\n');
+  if (q.filled >= 30) N.push((q.filled >= 1000 ? kmTxt(q.filled) + ' km' : mTxt(q.filled)) + (q.guess > 1 ? ' is geschat op je tempo, omdat er even geen gps was.' : ' is aangevuld langs de route, omdat er even geen gps was.')); $('ddNote').textContent = N.join('\n');
   const T = $('ddKm'), K = q.splits || [], B = T.tBodies[0], rows = K.map((v, i) => [String(i + 1), v - (i ? K[i - 1] : 0), 1000]), rest = q.m - K.length * 1000, rt = mv - (K[K.length - 1] || 0); if (K.length && rest > 80 && rt > 5) rows.push([nl(rest / 1000, 2), rt / rest * 1000, rest]); T.hidden = !K.length; B.textContent = ''; const full = rows.map(r => r[1]), slow = Math.max(...full, 1), fast = Math.min(...rows.filter(r => r[2] === 1000).map(r => r[1]));
   for (const r of rows) { const tr = document.createElement('tr'), a = document.createElement('th'), b = document.createElement('td'), c = document.createElement('td'), bar = document.createElement('i'); a.scope = 'row'; a.textContent = r[0] + ' km'; bar.style.width = Math.max(8, r[1] / slow * 100).toFixed(1) + '%'; if (r[1] === fast && K.length > 1) bar.className = 'top'; b.append(bar); c.textContent = clock(r[1]) + (r[2] < 1000 ? ' /km' : ''); tr.append(a, b, c); B.append(tr); }
-  $('ddMsg').textContent = sim ? 'Dit was een proefloop, dus er valt niets te bewaren.' : ''; $('ddSave').hidden = $('ddGpx').hidden = !fresh || sim; $('ddSave').disabled = false; $('dDone').showModal();
+  $('ddMsg').textContent = sim ? 'Dit was een proefloop, dus er valt niets te bewaren.' : msg || ''; $('ddPic').hidden = sim || P0.length < 2 || !q.path; $('ddGpx').hidden = !fresh || sim; $('ddOpen').hidden = fresh || !q.code || !kept; $('ddDel').hidden = sim || !kept; $('ddDel').classList.remove('sure'); $('ddDel').textContent = 'Verwijder'; $('dDone').showModal(); $('dDone').scrollTop = 0;
 }
-$('ddSave').onclick = () => { loadSaved(); let q = findSaved(last.r); if (!q) { q = last.rec; saved.unshift(q); } q.done = true; q.run = { ...last.stats }; const ok = storeSaved(); renderSheet(); $('ddSave').disabled = true; $('ddMsg').textContent = ok ? 'Bewaard in Mijn routes.' : 'Opslaan lukt niet in deze browser. Bewaar je loop als GPX.'; };
-$('ddGpx').onclick = async () => { const pts = last.track.map(q => '      <trkpt lat="' + (net.latC + q[1] / net.ky).toFixed(7) + '" lon="' + (net.lonC + q[0] / net.kx).toFixed(7) + '">' + (isNum(q[3]) ? '<ele>' + q[3] + '</ele>' : '') + '<time>' + new Date(q[2] * 1000).toISOString() + '</time></trkpt>').join('\n'), x = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="RouteArt" xmlns="http://www.topografix.com/GPX/1/1">\n  <trk>\n    <name>RouteArt ' + last.name.replace(/[<>&]/g, '') + '</name>\n    <type>running</type>\n    <trkseg>\n' + pts + '\n    </trkseg>\n  </trk>\n</gpx>\n'; const ok = await save(new Blob([x], { type: 'application/gpx+xml' }), 'RouteArt-loop-' + last.date.slice(0, 10) + '-' + plainName(last.name) + '.gpx'); $('ddMsg').textContent = ok ? 'GPX bewaard.' : 'De GPX kon niet worden bewaard.'; };
-function keepLoop() { if (!run || !run.live || !run.t0) return; run.saved = performance.now(); try { localStorage.setItem(LOOPKEY, JSON.stringify({ v: 1, rec: run.rec, p: run.f.p, begin: run.f.begin, bins: run.f.bins(), t0: run.t0, log: run.log.state(), track: run.track.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10, Math.round(q[2]), q[3]]), at: Date.now() })); } catch (_) {} }
-function dropLoop() { try { localStorage.removeItem(LOOPKEY); } catch (_) {} }
+let shown = null; const rename = () => { if (!shown || shown.kind !== 'vrij' || !runs.includes(shown)) return; shown.name = $('ddName').value.trim().slice(0, 60) || 'Vrije loop'; storeRuns(); };
+$('ddName').oninput = rename; $('dDone').addEventListener('close', () => { if ($('dSaved').open) { if ($('vBook').hidden) renderSaved(); else renderBook(); } });
+$('ddPic').onclick = () => { rename(); openPic(shown); };
+$('ddDel').onclick = () => { const b = $('ddDel'); if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Zeker weten?'; return; } runs = runs.filter(q => q !== shown); storeRuns(); for (const z of saved) if (z.run && z.run.date === shown.date) { z.run = undefined; z.done = false; storeSaved(); } $('dDone').close(); };
+$('ddOpen').onclick = () => { const c = shown.code; document.querySelectorAll('dialog[open]').forEach(d => d.close()); openCode(c); };
+$('ddGpx').onclick = async () => { const pts = last.ll.map(q => '      <trkpt lat="' + q[0].toFixed(7) + '" lon="' + q[1].toFixed(7) + '">' + (isNum(q[3]) ? '<ele>' + q[3] + '</ele>' : '') + '<time>' + new Date(q[2] * 1000).toISOString() + '</time></trkpt>').join('\n'), nm = last.q.name, x = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="RouteArt" xmlns="http://www.topografix.com/GPX/1/1">\n  <trk>\n    <name>RouteArt ' + nm.replace(/[<>&]/g, '') + '</name>\n    <type>running</type>\n    <trkseg>\n' + pts + '\n    </trkseg>\n  </trk>\n</gpx>\n'; const ok = await save(new Blob([x], { type: 'application/gpx+xml' }), 'RouteArt-loop-' + last.q.date.slice(0, 10) + '-' + plainName(nm) + '.gpx'); $('ddMsg').textContent = ok ? 'GPX bewaard.' : 'De GPX kon niet worden bewaard.'; };
+function keepLoop() { if (!run || !run.live || !run.t0) return; run.saved = performance.now(); if (run.open) { try { localStorage.setItem(FREEKEY, JSON.stringify({ v: 1, t0: run.t0, at: Date.now(), voice: run.voice, place: run.place, area: run.area, log: run.log.state(), track: run.track.map(q => { const g = toGeo(q[0], q[1]); return [Math.round(g[0] * 1e6) / 1e6, Math.round(g[1] * 1e6) / 1e6, Math.round(q[2]), q[3] === undefined ? null : q[3]]; }) })); } catch (_) {} return; } try { localStorage.setItem(LOOPKEY, JSON.stringify({ v: 1, rec: run.rec, p: run.f.p, begin: run.f.begin, bins: run.f.bins(), t0: run.t0, log: run.log.state(), track: run.track.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10, Math.round(q[2]), q[3]]), at: Date.now() })); } catch (_) {} }
+function dropLoop() { try { localStorage.removeItem(LOOPKEY); localStorage.removeItem(FREEKEY); } catch (_) {} }
 function offerLoop() {
+  if (offerFree()) return true;
   let s = null; try { s = JSON.parse(localStorage.getItem(LOOPKEY)); } catch (_) {} if (!s) return false; const rec = cleanSaved(s.rec || {}), ok = rec && [s.p, s.begin, s.t0, s.at].every(isNum) && Array.isArray(s.track) && s.track.every(q => Array.isArray(q) && (q.length === 3 || q.length === 4) && q.slice(0, 3).every(isNum) && (q[3] === undefined || q[3] === null || isNum(q[3]))) && Array.isArray(s.bins) && s.bins.every(isNum); if (!ok || Date.now() - s.at > 4 * 3600e3) { dropLoop(); return false; }
   note('Je was bezig met ‘' + rec.name + '’.', [['Ga verder', () => openSaved(rec, () => { if (ready()) startRun(true, s); })], ['Weggooien', () => { dropLoop(); note(null); }]]); return true;
 }
@@ -2829,7 +3046,7 @@ let pkT = 0, pkH = 0; const themeC = document.querySelector('meta[name=theme-col
 function pocketHint() { $('pocket').classList.remove('dim'); clearTimeout(pkT); pkT = setTimeout(() => $('pocket').classList.add('dim'), 7000); }
 function pocket(on) {
   const P = $('pocket'); if (on === !P.hidden) return; clearTimeout(pkT); clearTimeout(pkH); $('pkOpen').classList.remove('hold'); P.hidden = !on; document.body.classList.toggle('dark', on); if (themeC) themeC.content = on ? '#000000' : '#F5F3EC';
-  if (run) run.pocket = on; if (on) { if (!run.voice) { run.voice = true; $('nVoice').setAttribute('aria-pressed', true); } speak('Zakmodus aan. Ik praat je langs de route.'); pocketHint(); $('pkOpen').focus({ preventScroll: true }); } else if (run) { drawn = null; dirty(); stage.focus({ preventScroll: true }); }
+  if (run) run.pocket = on; if (on) { if (!run.voice) { run.voice = true; $('nVoice').setAttribute('aria-pressed', true); } speak(run.open ? 'Zakmodus aan. Ik meet gewoon door.' : 'Zakmodus aan. Ik praat je langs de route.'); pocketHint(); $('pkOpen').focus({ preventScroll: true }); } else if (run) { drawn = null; dirty(); stage.focus({ preventScroll: true }); }
 }
 $('nPocket').onclick = () => pocket(true);
 { const P = $('pocket'), b = $('pkOpen'), up = () => { clearTimeout(pkH); b.classList.remove('hold'); };
@@ -2845,9 +3062,39 @@ function startFrom(p) { const s = E.snap(net, p.x, p.y, S.prefs, Math.min(1500, 
 if (WEB) {
   $('me').hidden = false; $('me').onclick = () => { stopIntro(); locate(p => { userMoved = true; fly = { a: { ...view }, b: { z: Math.max(view.z, 0.9), x: p.x, y: p.y }, t0: performance.now(), ms: 700 }; }); };
   if ('serviceWorker' in navigator) { let want = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (want) location.reload(); }); navigator.serviceWorker.register('sw.js').then(reg => { const tell = () => { if (reg.waiting && navigator.serviceWorker.controller && !run) note('Er is een nieuwe versie van RouteArt.', [['Vernieuwen', () => { want = true; reg.waiting.postMessage('skip'); }], ['Later', () => note(null)]]); }; tell(); reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') tell(); }); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && !run) reg.update().catch(() => {}); }); }).catch(() => {}); }
-  const boot = new Promise(ok => { if (areaLog[0] && !inHome(areaLog[0])) { intro = false; reveal = null; setTimeout(() => openArea(areaLog[0], { zone: true }).finally(ok), 80); } else ok(); });
-  setTimeout(async () => { await boot; if (offerLoop()) return; let seen = true; try { seen = localStorage.getItem('routeart.tip') === '1'; } catch (_) {} if (iOS && !standalone && !seen && $('note').hidden) note('Tip: zet RouteArt op je beginscherm. Tik in Safari op het deelicoon en kies ‘Zet op beginscherm’.', [['Begrepen', () => { note(null); try { localStorage.setItem('routeart.tip', '1'); } catch (_) {} }]]); }, 1500);
+  const boot = new Promise(ok => { if (!/^#r=/.test(location.hash) && areaLog[0] && !inHome(areaLog[0])) { intro = false; reveal = null; setTimeout(() => openArea(areaLog[0], { zone: true }).finally(ok), 80); } else ok(); });
+  setTimeout(async () => { await boot; if (await openHash()) return; if (offerLoop()) return; let seen = true; try { seen = localStorage.getItem('routeart.tip') === '1'; } catch (_) {} if (iOS && !standalone && !seen && $('note').hidden) note('Tip: zet RouteArt op je beginscherm. Tik in Safari op het deelicoon en kies ‘Zet op beginscherm’.', [['Begrepen', () => { note(null); try { localStorage.setItem('routeart.tip', '1'); } catch (_) {} }]]); }, 1500);
 }
+
+/* ================================================================== Vrij lopen: meten zonder route, je tekening ontstaat onderweg */
+const FREEKEY = 'routeart.vrij.v1';
+const say1 = t => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'nl-NL'; if (voice) u.voice = voice; speechSynthesis.speak(u); } catch (_) {} };
+const roam = () => { let begun = false, t0 = null, last = null, v = 0, weak = 0; return { coverage: 0, p: 0, begin: 0, bins: () => [], resume() { begun = true; }, update(q) { const acc = Number.isFinite(q.acc) ? q.acc : 15; if (t0 === null) t0 = q.t; weak = acc > 65 ? weak + 1 : 0; let ev = null; if (!begun && (acc <= 20 || acc <= 65 && q.t - t0 > 12)) { begun = true; ev = 'start'; } if (last && q.t > last.t) { const s = Number.isFinite(q.speed) ? q.speed : Math.hypot(q.x - last.x, q.y - last.y) / (q.t - last.t); v += (Math.min(s, 9) - v) * Math.min(1, (q.t - last.t) / 12); } last = q; return { mode: begun ? 'free' : 'seek', ev, say: ev ? ['Gestart. Elke kilometer hoor je je tempo.'] : [], p: 0, left: 0, v, weak: weak >= 5, cue: null, then: null, target: null, course: null, acc }; } }; };
+function openFree() { stopIntro(); endPlay(); if (S.status === 'searching') stop(); $('dFree').showModal(); }
+async function goFree(session) {
+  if (run) return; if ($('dFree').open) $('dFree').close(); const talk = session ? session.voice !== false : $('frVoice').checked; if (talk) say1(session ? 'We gaan verder.' : 'Vrij lopen. Ik zoek je positie.');
+  // Eerst je plek, dan de kaart eromheen. Lukt de kaart niet, dan meten we gewoon door op een leeg vel.
+  if (!navigator.geolocation) { note('Deze browser geeft geen locatie door.'); return; } note('Je positie zoeken…');
+  const g = await new Promise(ok => navigator.geolocation.getCurrentPosition(ok, e => ok({ err: e }), { enableHighAccuracy: true, timeout: 20000, maximumAge: 4000 })); if (g.err) { if (g.err.code === 1) noLoc(() => openFree()); else note('Je positie is niet gevonden. Probeer het buiten nog eens.', [['Probeer opnieuw', () => openFree()], ['Sluiten', () => note(null)]]); return; } note(null);
+  if (run) return; let proj = null; if (!onMap(toXY(g.coords), -1200)) { await areaHere(g.coords, () => {}, () => {}); note(null); if (!onMap(toXY(g.coords), 0)) { const la = g.coords.latitude * Math.PI / 180, w = Math.sqrt(1 - 0.00669437999014 * Math.sin(la) ** 2); proj = { latC: g.coords.latitude, lonC: g.coords.longitude, kx: 6378137 / w * Math.cos(la) * Math.PI / 180, ky: 6378137 * (1 - 0.00669437999014) / w ** 3 * Math.PI / 180, dx: 1e6 }; } }
+  if (picking) setPicking(false); gizmo = false; showMode(); compare(false); reveal = null; fly = null; endPlay();
+  run = { open: true, proj, r: null, R0: null, f: roam(), live: true, sim: null, voice: talk, pos: null, show: null, turn: 0, turnShow: 0, north: true, free: false, z: 1.1, track: [], log: RunLog.create(session && session.log), sieve: RunLog.sieve(), u: null, t0: 0, at: performance.now(), lastFix: performance.now(), awake: true, saved: 0, name: 'Vrije loop', place: proj ? '' : place(), area: proj ? undefined : map.area };
+  if (session) { run.f.resume(); run.t0 = session.t0; run.track = session.track.map(q => { const p = toXY({ latitude: q[0], longitude: q[1] }); return [p.x, p.y, q[2], q[3]]; }); const e = run.track[run.track.length - 1]; if (e) run.log.xy = [e[0], e[1]]; }
+  showNav(true); const p = toXY(g.coords); view.z = run.z; view.x = p.x; view.y = p.y; runSize(); navText(null); stats(); watchMe(); stayAwake(); run.sec = setInterval(() => { stats(); warn(); }, 1000); stage.focus({ preventScroll: true });
+}
+/* Je lijn tot nu toe, klein in de balk */
+function freeText(u) {
+  const T = run.track, A = $('navArrow'), svg = A.parentNode; svg.classList.add('line'); A.removeAttribute('transform'); $('nav').classList.remove('off');
+  if (T.length > 1) { const st = Math.max(1, Math.ceil(T.length / 160)), P = T.filter((_, i) => i % st === 0 || i === T.length - 1), b = bounds(P), k = 40 / Math.max(b.x1 - b.x0, b.y1 - b.y0, 60); A.setAttribute('d', 'M' + P.map(q => (24 + (q[0] - (b.x0 + b.x1) / 2) * k).toFixed(1) + ' ' + (24 - (q[1] - (b.y0 + b.y1) / 2) * k).toFixed(1)).join('L')); } else A.setAttribute('d', 'M8 34C14 12 26 40 40 14');
+  if (!run.t0) { $('navDist').textContent = ''; $('navDo').textContent = 'Je positie zoeken…'; $('navThen').textContent = u && u.acc > 20 ? 'Gps nog ' + nl(u.acc, 0) + ' m onnauwkeurig. Blijf even buiten staan.' : 'Dit kan buiten even duren.'; return; }
+  const m = run.log.m; $('navDist').textContent = m < 1000 ? nl(Math.floor(m / 10) * 10, 0) + ' m' : kmTxt(m) + ' km'; $('navDo').textContent = 'Vrij lopen'; $('navThen').textContent = run.log.idle ? 'Je staat stil, de tijd voor je tempo ook.' : '';
+}
+function drawTrack() { const T = run.track; if (!T.length) return; octx.beginPath(); T.forEach((q, i) => i ? octx.lineTo(q[0], -q[1]) : octx.moveTo(q[0], -q[1])); if (run.show && run.t0) octx.lineTo(run.show.x, -run.show.y); octx.strokeStyle = '#FFFEFA'; octx.lineWidth = 11 / view.z; octx.stroke(); octx.strokeStyle = RED; octx.lineWidth = 6.5 / view.z; octx.stroke(); }
+const offerFree = () => {
+  let s = null; try { s = JSON.parse(localStorage.getItem(FREEKEY)); } catch (_) {} if (!s) return false; const ok = [s.t0, s.at].every(isNum) && Array.isArray(s.track) && s.track.every(q => Array.isArray(q) && q.length === 4 && q.slice(0, 3).every(isNum) && (q[3] === null || isNum(q[3]))) && s.log; if (!ok || Date.now() - s.at > 4 * 3600e3) { dropLoop(); return false; }
+  note('Je was bezig met vrij lopen.', [['Ga verder', () => goFree(s)], ['Afronden', () => { note(null); dropLoop(); const L = RunLog.create(s.log), P = s.track.map(q => [q[0], q[1]]); addRun({ kind: 'vrij', name: 'Vrije loop', stats: { ...L.end(), cover: 0 }, ll: s.track, date: new Date(s.at).toISOString(), place: s.place || '', area: s.area }, 'Gestopt'); }], ['Weggooien', () => { dropLoop(); note(null); }]]); return true;
+};
+if (WEB) { $('freeRun').hidden = false; $('freeRun').onclick = openFree; $('frGo').onclick = () => goFree(null); }
 
 /* ================================================================== Start */
 function resize() { if (run) { runSize(); return; } const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return; const w0 = W, h0 = H; W = r.width; H = r.height; dpr = Math.min(2.5, window.devicePixelRatio || 1); over.width = Math.round(W * dpr); over.height = Math.round(H * dpr); if (drawn) { drawn = null; const c = cur(); if (!userMoved && c && !fly && S.status !== 'searching') fitTo(c.box, false); else viewChanged(); } drawPad(); }

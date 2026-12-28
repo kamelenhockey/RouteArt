@@ -2649,10 +2649,10 @@ function listAreas() {
 }
 function openAreas() { stopIntro(); $('areaIn').value = ''; listAreas(); $('dArea').showModal(); loadPlaces().then(listAreas).catch(() => { $('areaHint').textContent = 'De lijst met plaatsen laadt niet. Controleer je internet.'; }); }
 /* Kaart bij jou in de buurt ophalen; daarna gaat het verder met then(positie op de nieuwe kaart) */
-async function areaHere(c, then) { try { await loadPlaces(); } catch (_) {} const a = { name: nearPlace(c.latitude, c.longitude), la: Math.round(c.latitude * 200) / 200, lo: Math.round(c.longitude * 200) / 200 }; await openArea(a, { quiet: true, then: () => then(toXY(c)) }); }
+async function areaHere(c, then, fail) { try { await loadPlaces(); } catch (_) {} const a = { name: nearPlace(c.latitude, c.longitude), la: Math.round(c.latitude * 200) / 200, lo: Math.round(c.longitude * 200) / 200 }; if (!await openArea(a, { quiet: true, then: () => then(toXY(c)) })) fail(); }
 if (WEB) {
   $('areaRow').hidden = false; $('area').onclick = openAreas; $('areaIn').oninput = listAreas; $('areaIn').onkeydown = e => { if (e.key === 'Enter') { const b = $('areaList').querySelector('button'); if (b && $('areaIn').value.trim()) b.click(); } };
-  $('areaMe').onclick = () => { $('dArea').close(); locate(p => { S.zone = null; startFrom(p); }); };
+  $('areaMe').onclick = () => { $('dArea').close(); locate(p => { S.zone = null; startFrom(p); }, 1500); };
 }
 
 /* ================================================================== Route lopen: live positie, afslagen, stem */
@@ -2809,8 +2809,9 @@ $('nPocket').onclick = () => pocket(true);
   b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); pocket(false); } }); b.addEventListener('click', e => { if (e.detail === 0) pocket(false); }); }
 
 /* Eigen positie op de gewone kaart, alleen op verzoek */
-function locate(then) { if (!navigator.geolocation) { note('Deze browser geeft geen locatie door.'); return; } note('Je positie zoeken…'); navigator.geolocation.getCurrentPosition(g => { note(null); const p = toXY(g.coords); if (!onMap(p, -900)) { areaHere(g.coords, q => { if (!onMap(q, 0)) { note('Je bent buiten Nederland. Daar heb ik geen kaart van.'); return; } myPos = q; then(q); dirty(); }); return; } myPos = p; then(p); dirty(); }, e => note(e.code === 1 ? 'RouteArt mag je locatie niet zien. Sta dat toe bij de instellingen van je telefoon of browser.' : 'Je positie is niet gevonden. Probeer het buiten nog eens.'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }); }
-const startHere = () => locate(startFrom);
+function locate(then, room) { // room: zoveel meter moet je van de kaartrand zijn, anders halen we de kaart om je heen op
+  if (!navigator.geolocation) { note('Deze browser geeft geen locatie door.'); return; } note('Je positie zoeken…'); navigator.geolocation.getCurrentPosition(g => { note(null); const p = toXY(g.coords); if (!onMap(p, -(room || 200))) { areaHere(g.coords, q => { if (!onMap(q, 0)) { note('Je bent buiten Nederland. Daar heb ik geen kaart van.'); return; } myPos = q; then(q); dirty(); }, () => { if (onMap(p, 0)) { note(null); myPos = p; then(p); dirty(); } }); return; } myPos = p; then(p); dirty(); }, e => note(e.code === 1 ? 'RouteArt mag je locatie niet zien. Sta dat toe bij de instellingen van je telefoon of browser.' : 'Je positie is niet gevonden. Probeer het buiten nog eens.'), { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }); }
+const startHere = () => locate(startFrom, WEB ? 1500 : 0);
 function startFrom(p) { const s = E.snap(net, p.x, p.y, S.prefs, Math.min(1500, S.km * 400), 400); if (!s) { note('Hier is geen bereikbaar pad in de buurt.'); return; } s.click = [p.x, p.y]; S.start = s; setPicking(false); changed(); syncControls(); }
 if (WEB) {
   $('me').hidden = false; $('me').onclick = () => { stopIntro(); locate(p => { userMoved = true; fly = { a: { ...view }, b: { z: Math.max(view.z, 0.9), x: p.x, y: p.y }, t0: performance.now(), ms: 700 }; }); };

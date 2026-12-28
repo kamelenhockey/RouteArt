@@ -42,8 +42,8 @@ function listAreas() {
 }
 function openAreas() { stopIntro(); $('areaIn').value = ''; listAreas(); $('dArea').showModal(); loadPlaces().then(listAreas).catch(() => { $('areaHint').textContent = 'De lijst met plaatsen laadt niet. Controleer je internet.'; }); }
 /* Kaart bij jou in de buurt ophalen; daarna gaat het verder met then(positie op de nieuwe kaart) */
-async function areaHere(c, then) { try { await loadPlaces(); } catch (_) {} const a = { name: nearPlace(c.latitude, c.longitude), la: Math.round(c.latitude * 200) / 200, lo: Math.round(c.longitude * 200) / 200 }; await openArea(a, { quiet: true, then: () => then(toXY(c)) }); }
+async function areaHere(c, then, fail) { try { await loadPlaces(); } catch (_) {} const a = { name: nearPlace(c.latitude, c.longitude), la: Math.round(c.latitude * 200) / 200, lo: Math.round(c.longitude * 200) / 200 }; if (!await openArea(a, { quiet: true, then: () => then(toXY(c)) })) fail(); }
 if (WEB) {
   $('areaRow').hidden = false; $('area').onclick = openAreas; $('areaIn').oninput = listAreas; $('areaIn').onkeydown = e => { if (e.key === 'Enter') { const b = $('areaList').querySelector('button'); if (b && $('areaIn').value.trim()) b.click(); } };
-  $('areaMe').onclick = () => { $('dArea').close(); locate(p => { S.zone = null; startFrom(p); }); };
+  $('areaMe').onclick = () => { $('dArea').close(); locate(p => { S.zone = null; startFrom(p); }, 1500); };
 }

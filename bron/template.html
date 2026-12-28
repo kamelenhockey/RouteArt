@@ -130,6 +130,7 @@
 <dialog id="dSaved" class="wide" aria-labelledby="dvT"><h2 id="dvT" tabindex="-1" autofocus>Mijn routes</h2>
   <div class="seg" id="sgs" role="group" aria-label="Wat wil je zien?"><button id="sgRoutes" aria-pressed="true">Bewaarde routes</button><button id="sgBook" aria-pressed="false">Verzameling</button></div>
   <div id="vRoutes">
+  <button id="paste" hidden><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5l3-3M9 6.5l1.5-1.5a3.2 3.2 0 0 1 4.5 4.5L13.5 11M11 13.5L9.5 15A3.2 3.2 0 0 1 5 10.5L6.5 9"/></svg><span>Gedeelde link openen</span></button>
   <p id="savedMsg" role="status" hidden></p>
   <ul id="savedList"></ul>
   </div>
@@ -154,6 +155,10 @@
   <img id="shImg" alt=""><p id="shHint" class="sub"></p><p id="shMsg" class="sub" role="status"></p>
   <div class="row"><button id="shGo" class="primary">Delen of bewaren</button><button data-close>Sluiten</button></div></dialog>
 <dialog id="dLink" aria-labelledby="lkT"><h2 id="lkT">Link naar je route</h2><p>Kopieer deze link en stuur hem door.</p><input id="lkIn" type="text" readonly aria-label="Link"><div class="row"><button data-close>Sluiten</button></div></dialog>
+<dialog id="dApp" aria-labelledby="apT"><h2 id="apT" tabindex="-1" autofocus>Open in de app</h2><p id="apMsg"></p><input id="apUrl" type="text" readonly aria-label="Link" hidden>
+  <ol class="steps"><li>Ga naar je beginscherm en open <b>RouteArt</b>.</li><li>Tik op <b>Mijn routes</b> en dan op <b>Gedeelde link openen</b>.</li><li>Vraagt je iPhone om toestemming, kies dan <b>Plak</b>.</li></ol>
+  <p class="sub">Staat RouteArt nog niet op je beginscherm? Tik hier in Safari op het deelicoon en kies ‘Zet op beginscherm’.</p><div class="row"><button data-close>Sluiten</button></div></dialog>
+<dialog id="dPaste" aria-labelledby="paT"><h2 id="paT">Gedeelde link openen</h2><label for="paIn">Plak hier de link of het hele bericht.</label><input id="paIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…"><p id="paMsg" class="sub" role="status"></p><div class="row"><button data-close>Sluiten</button></div></dialog>
 <dialog id="dFree" aria-labelledby="frT"><h2 id="frT" tabindex="-1" autofocus>Vrij lopen</h2>
   <p>Loop waar je wilt, zonder route. RouteArt meet je afstand en tempo en tekent je lijn op de kaart. Na afloop zie je wat je hebt getekend.</p>
   <p>Telefoon in je zak? Tik op Zakmodus. Gebruik niet de zijknop, want dan stopt de gps.</p>

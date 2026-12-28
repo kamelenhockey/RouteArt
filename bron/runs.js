@@ -78,5 +78,18 @@ async function openCode(code, then) {
   const rec = RouteLink.rebuild(o, net, linkShape(o)), c = rec && cleanSaved({ ...rec, area: map.area }); if (!c) { note('Deze route past niet meer op de kaart van nu.', [['Sluiten', () => note(null)]]); return false; }
   openSaved(c, () => { if (then) then(c); }); return true;
 }
-function openHash() { const m = /^#r=([A-Za-z0-9_-]+)$/.exec(location.hash); if (!m) return null; try { history.replaceState(null, '', SITE()); } catch (_) {} if (run) return null; document.querySelectorAll('dialog[open]').forEach(d => d.close()); return openCode(m[1], c => note('Gedeelde route: ' + c.name + '. Tik op Loop route om hem te lopen.', [['Bewaar', () => { note(null); saveRoute(); }], ['Sluiten', () => note(null)]])); }
-if (WEB) { document.documentElement.classList.add('web'); $('shareR').hidden = false; $('shareR').onclick = shareRoute; addEventListener('hashchange', openHash); $('lkIn').onfocus = () => $('lkIn').select(); }
+const codeIn = t => { const m = /#r=([A-Za-z0-9_-]{8,9000})/.exec(String(t || '')); return m ? m[1] : null; };
+function received(code) {
+  if (run) return null; document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  return openCode(code, c => { const inSafari = iOS && !standalone; note('Gedeelde route: ' + c.name + '. ' + (inSafari ? 'Heb je RouteArt op je beginscherm? Open hem dan daar, zodat je loop in je verzameling komt.' : 'Tik op Loop route om hem te lopen.'), inSafari ? [['Open in de app', () => toApp(code)], ['Hier verder', () => note(null)]] : [['Bewaar', () => { note(null); saveRoute(); }], ['Sluiten', () => note(null)]]); });
+}
+function openHash() { const c = codeIn(location.hash); if (!c) return null; try { history.replaceState(null, '', SITE()); } catch (_) {} return received(c); }
+/* Een iPhone opent links altijd in Safari, en de app op het beginscherm heeft een eigen opslag. Daarom gaat de route mee via het klembord.
+   Deelt de telefoon de cache wel tussen Safari en de app, dan ligt de route daar vanzelf al klaar. */
+const POST = 'ra-post', postKey = () => SITE() + 'post';
+const putPost = async code => { try { await (await caches.open(POST)).put(postKey(), new Response(JSON.stringify({ code, at: Date.now() }))); } catch (_) {} };
+async function takePost() { if (!standalone || run) return false; try { const c = await caches.open(POST), r = await c.match(postKey()); if (!r) return false; await c.delete(postKey()); const q = await r.json(); if (!q || !(Date.now() - q.at < 24 * 3600e3)) return false; const code = codeIn('#r=' + q.code); return code ? !!await received(code) : false; } catch (_) { return false; } }
+async function toApp(code) { const url = SITE() + '#r=' + code; let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch (_) {} putPost(code); $('apUrl').value = url; $('apUrl').hidden = ok; $('apMsg').textContent = ok ? 'De link staat op je klembord.' : 'Kopieer eerst deze link.'; $('dApp').showModal(); }
+async function pasteLink() { let t = null; try { t = await navigator.clipboard.readText(); } catch (_) {} const c = codeIn(t); if (c) { received(c); return; } $('paIn').value = ''; $('paMsg').textContent = t === null ? '' : 'Op je klembord staat geen RouteArt-link. Kopieer de link uit het bericht en plak hem hier.'; if (!$('dPaste').open) $('dPaste').showModal(); $('paIn').focus(); }
+$('paste').onclick = pasteLink; $('paIn').oninput = () => { const c = codeIn($('paIn').value); if (c) received(c); else $('paMsg').textContent = $('paIn').value.trim() ? 'Dit is geen RouteArt-link.' : ''; }; $('apUrl').onfocus = () => $('apUrl').select();
+if (WEB) { document.documentElement.classList.add('web'); $('shareR').hidden = false; $('paste').hidden = false; document.addEventListener('visibilitychange', () => { if (!document.hidden) takePost(); }); $('shareR').onclick = shareRoute; addEventListener('hashchange', openHash); $('lkIn').onfocus = () => $('lkIn').select(); }

@@ -1,0 +1,1 @@
+for s in 52.02 51.795 51.57 51.345 51.12 50.895 50.67 52.245 52.47 52.695 52.92 53.145 53.37; do n=$(python3 -c "print(round($s+0.225,4))"); echo "== $s $n"; nice -n 10 python3 c2.py $s $n || echo FOUT $s; done; echo KLAAR; du -sh k; find k -name '*.bin' | wc -l

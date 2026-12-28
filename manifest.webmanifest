@@ -2,7 +2,7 @@
  "id": "./",
  "name": "RouteArt",
  "short_name": "RouteArt",
- "description": "Teken een vorm en loop hem als hardlooproute door Groningen.",
+ "description": "Teken een vorm en loop hem als hardlooproute, overal in Nederland.",
  "lang": "nl",
  "start_url": "./",
  "scope": "./",

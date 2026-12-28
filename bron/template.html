@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>RouteArt</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23F5F3EC'/%3E%3Cpath d='M9 27V6h9a6 6 0 0 1 0 12H9l13 9' fill='none' stroke='%23EF4823' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- Kaartgegevens © OpenStreetMap contributors, beschikbaar onder de Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright.
+     De ingesloten afgeleide database (straten, water, groen, spoor, wijknamen) valt onder dezelfde licentie. -->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div id="app">
+<aside id="panel" aria-label="Gereedschappen">
+  <div class="brand">
+    <svg viewBox="0 0 172 42" role="img" aria-label="RouteArt"><path d="M6 33V5h11.5a7.8 7.8 0 0 1 0 15.6H6.5L20 33q2.5 5 9 5H166" fill="none" stroke="#EF4823" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="166" cy="38" r="3.6" fill="#162226"/><text x="29" y="31" font-family="'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-weight="700" font-size="32" letter-spacing="-.8" textLength="126" lengthAdjust="spacingAndGlyphs" fill="#162226">outeArt</text></svg>
+    <button id="mine" aria-haspopup="dialog"><svg class="i" viewBox="0 0 20 20"><path d="M5 3h10v14l-5-4-5 4z"/></svg><span>Mijn routes</span><b id="mineN" class="num"></b></button>
+    <button id="panelToggle" aria-expanded="true" aria-controls="tools"><span>Bediening</span><svg class="i" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+  </div>
+  <div id="areaRow" hidden><span class="lab">Gebied</span><b id="areaTxt">Groningen</b><button id="area" aria-haspopup="dialog">Ander gebied</button></div>
+  <div id="tools">
+    <div class="padhold">
+      <div class="pad">
+        <canvas id="pad" width="640" height="400" role="img" aria-label="Tekenvlak. Teken één doorlopende lijn met muis, pen of vinger."></canvas>
+        <div class="bar">
+          <button id="undo" aria-label="Ongedaan maken" title="Ongedaan maken (Ctrl+Z)"><svg class="i" viewBox="0 0 20 20"><path d="M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 9H8"/></svg></button>
+          <button id="redo" aria-label="Herstellen" title="Herstellen (Ctrl+Y)"><svg class="i" viewBox="0 0 20 20"><path d="M13 4l4 4-4 4M17 8H8a5 5 0 0 0 0 9h4"/></svg></button>
+          <button id="clear" aria-label="Wissen" title="Wissen"><svg class="i" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/></svg></button>
+          <button id="points" aria-pressed="false" aria-label="Punten verslepen" title="Punten verslepen"><svg class="i" viewBox="0 0 20 20"><path d="M4 15C6 6 12 14 16 5"/><circle cx="4" cy="15" r="2" fill="currentColor"/><circle cx="16" cy="5" r="2" fill="currentColor"/></svg></button>
+          <button id="large" aria-pressed="false" aria-label="Groot tekenen" title="Groot tekenen"><svg class="i" viewBox="0 0 20 20"><path d="M12 4h4v4M8 16H4v-4M16 4l-5 5M4 16l5-5"/></svg></button>
+        </div>
+      </div>
+      <div id="backdrop"></div>
+    </div>
+    <div id="padMsg" role="alert" hidden></div>
+    <div class="ex" id="examples" role="group" aria-label="Voorbeeldvormen"></div>
+    <div>
+      <div class="row"><label class="lab grow" for="kmIn">Afstand</label>
+        <div class="quick row" role="group" aria-label="Snelkeuze afstand" style="gap:5px"><button data-km="3">3</button><button data-km="5">5</button><button data-km="10">10</button></div>
+        <div class="km"><input id="kmIn" class="num" type="text" inputmode="decimal" autocomplete="off" aria-label="Gewenste afstand in kilometers"><span>km</span></div></div>
+      <input id="kmRange" type="range" min="1" max="20" step="0.1" aria-label="Gewenste afstand">
+    </div>
+    <div class="seg" role="group" aria-label="Soort route"><button id="mLoop">Rondje</button><button id="mAB">Van A naar B</button></div>
+    <div><div class="ends sub" aria-hidden="true"><span>Afstand</span><span>Vorm</span></div><input id="bal" type="range" min="0" max="100" step="5" aria-label="Voorrang: links de afstand, rechts de vorm"></div>
+    <div class="field"><span class="lab">Plek</span><div class="seg" role="group" aria-label="Plek van de vorm"><button id="pAuto">Zoek zelf</button><button id="pPin">Zet vast</button></div></div>
+    <div id="pinRow" class="field" hidden><label class="lab" for="rot">Hoek</label><div class="with"><input id="rot" type="range" min="-180" max="180" step="1"><output id="rotOut" class="num" style="width:44px;text-align:right"></output></div></div>
+    <div class="field"><span class="lab">Start</span><div class="row"><span id="startTxt" class="sub grow">Vrij</span><button id="pick" aria-pressed="false">Kies start</button><button id="unpick" hidden>Loslaten</button></div></div>
+    <div class="field"><span class="lab">Langs</span><div class="row"><select id="park" class="grow" aria-label="Loop door een park"></select><button id="addVia" aria-pressed="false">Prik punt</button></div></div>
+    <ul id="viaList" aria-label="Tussenpunten" hidden></ul>
+    <details id="prefs"><summary>Voorkeuren<svg class="i" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></summary>
+      <label class="opt"><input type="checkbox" id="oGreen"><span>Liever door groen<small data-note>Zoekt plekken met parken en bos volgens OpenStreetMap.</small></span></label>
+      <label class="opt"><input type="checkbox" id="oRep" checked><span>Dubbel lopen ontmoedigen</span></label>
+      <label class="opt"><input type="checkbox" id="oCross"><span>Bekende oversteekpunten bij grotere wegen ontmoedigen<small data-note>Op basis van wegklasse in OpenStreetMap, niet van gemeten verkeer.</small></span></label>
+      <label class="opt"><input type="checkbox" id="oSteps"><span>Trappen uitsluiten<small data-note hidden></small></span></label>
+      <label class="opt"><input type="checkbox" id="oFoot"><span>Alleen voetpaden<small data-note>Sluit straten en gedeelde fietspaden uit. Dit net is vaak erg versnipperd.</small></span></label>
+      <label class="opt"><input type="checkbox" id="oBike"><span>Ook over fietspaden zonder stoep<small data-note>Dat mag als er geen voetpad is. Loop dan aan de kant.</small></span></label>
+      <label class="opt"><input type="checkbox" id="oFree"><span>Elke draaihoek toestaan<small>Standaard blijft de vorm vrijwel rechtop.</small></span></label>
+    </details>
+    <div class="row" style="justify-content:space-between"><button class="link" id="infoBtn">Kaartinfo</button><button class="link" id="openMap">Kaartbestand openen</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+  </div>
+  <div class="go"><button id="go" class="primary">Zoek route</button><button id="surprise"><svg class="i" viewBox="0 0 20 20"><path d="M4 4h12v12H4z"/><circle cx="7.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="7.5" cy="12.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="12.5" r=".9" fill="currentColor"/></svg><span>Verras me</span></button><button id="stop" hidden>Stop</button></div>
+</aside>
+<main id="stage" tabindex="0" aria-label="Kaart. Pijltjes verschuiven, plus en min zoomen, C centreert, spatie ingedrukt vergelijkt met de schets.">
+  <div id="spin"><canvas id="base" aria-hidden="true"></canvas><canvas id="over" aria-hidden="true"></canvas></div>
+  <div id="top">
+    <div id="work" class="chip num" hidden><span id="workTxt"></span><i></i></div>
+    <div id="mode" class="chip" hidden><span id="modeTxt"></span><div class="acts" id="modeActs"></div></div>
+    <div id="note" class="chip" hidden><span id="noteTxt"></span><div class="acts" id="noteActs"></div></div>
+  </div>
+  <div id="mapTools">
+    <button id="zin" aria-label="Inzoomen" title="Inzoomen"><svg class="i" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button>
+    <button id="zout" aria-label="Uitzoomen" title="Uitzoomen"><svg class="i" viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+    <button id="center" aria-label="Centreer op de route" title="Centreer op de route"><svg class="i" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5"/><path d="M10 2v3M10 15v3M2 10h3M15 10h3"/></svg></button>
+    <button id="me" aria-label="Mijn locatie" title="Mijn locatie" hidden><svg class="i" viewBox="0 0 20 20"><path d="M17 3L3 9l6 2 2 6z"/></svg></button>
+    <button id="full" aria-label="Volledig scherm" title="Volledig scherm"><svg class="i" viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+  </div>
+  <div id="bottom">
+    <section id="sheet" aria-label="Gevonden route" hidden>
+      <div id="facts"><div id="title"></div><div id="km" class="num"></div>
+        <dl class="num"><dt id="askL">Gevraagd</dt><dd id="ask"></dd><dt>Vormscore</dt><dd><span id="score"></span><button class="info" id="scoreInfo" aria-label="Wat betekent de vormscore?">i</button></dd><dt>Dubbel</dt><dd id="rep"></dd><dt class="gr">Groen</dt><dd class="gr" id="green"></dd></dl></div>
+      <div id="alts" role="group" aria-label="Andere uitkomsten"></div>
+      <div id="acts">
+        <button id="run"><svg class="i" viewBox="0 0 20 20"><path d="M10 2l6 15-6-3.5L4 17z"/></svg><span>Loop route</span></button>
+        <button id="compare" aria-pressed="false"><svg class="i" viewBox="0 0 20 20"><path d="M4 15C6 5 12 15 16 5" stroke-dasharray="2.5 3.5"/></svg><span>Vergelijk</span><kbd>spatie</kbd></button>
+        <button id="gpx"><svg class="i" viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg><span>Download GPX</span></button>
+        <button id="play"><svg class="i" viewBox="0 0 20 20"><path id="playI" d="M6 4l10 6-10 6z"/></svg><span id="playTxt" class="num">Speel af</span></button>
+        <button id="save"><svg class="i" viewBox="0 0 20 20"><path id="saveI" d="M5 3h10v14l-5-4-5 4z"/></svg><span id="saveTxt">Bewaar route</span></button>
+        <button id="poster" class="opt2"><svg class="i" viewBox="0 0 20 20"><path d="M4 3h12v14H4zM7 13l3-5 2 3 1-1"/></svg><span>Bewaar poster</span></button>
+      </div>
+    </section>
+    <div id="foot"><div id="scale" class="num" aria-hidden="true"><span></span><div></div></div><div id="attr"><a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div></div>
+  </div>
+  <section id="nav" aria-label="Route volgen" hidden>
+    <div id="navTop"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="navArrow"/></svg><div id="navTxt"><b id="navDist" class="num"></b><span id="navDo"></span><small id="navThen"></small></div></div>
+    <div id="navWarn" class="chip" hidden></div>
+    <button id="navBack" hidden>Terug naar mijn positie</button>
+    <div id="navBot"><dl class="num"><div><dt>Te gaan</dt><dd id="nLeft"></dd></div><div><dt>Tijd</dt><dd id="nTime"></dd></div><div><dt>Gem. tempo</dt><dd id="nPace"></dd></div></dl>
+      <div class="nb"><button id="nVoice" aria-pressed="true"><svg class="i" viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8zM13 7.5a4 4 0 0 1 0 5M15.5 5a7.5 7.5 0 0 1 0 10"/></svg><span>Stem</span></button><button id="nNorth" aria-pressed="false" aria-label="Noord boven"><svg class="i" viewBox="0 0 20 20"><path d="M10 2l4 8h-8zM10 18l-4-8h8z"/></svg><span>Noord</span></button><button id="nPocket"><svg class="i" viewBox="0 0 20 20"><path d="M15.5 12A6.5 6.5 0 0 1 8 4.5a6.5 6.5 0 1 0 7.5 7.5z"/></svg><span>Zakmodus</span></button><button id="nStop"><svg class="i" viewBox="0 0 20 20"><path d="M6 6h8v8H6z"/></svg><span>Stop</span></button></div></div>
+    <div id="pocket" hidden><div id="pkTxt"><b>Zakmodus</b><span>Gps en stem lopen door. Druk niet op de zijknop, want dan stopt de gps.</span></div><button id="pkOpen" aria-label="Zakmodus sluiten: houd ingedrukt"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="pkRing" cx="60" cy="60" r="54" pathLength="100"/></svg><span>Houd vast</span></button></div>
+  </section>
+</main>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+<dialog id="dScore" aria-labelledby="dsT"><h2 id="dsT">Vormscore</h2>
+  <p>De schets en de route worden op dezelfde plek, schaal en hoek gelegd. Op beide lijnen zetten we 145 punten op gelijke afstand (289 bij woorden en andere ingewikkelde vormen) en die koppelen we in tekenvolgorde. Een punt mag hooguit 8% van de lengte opschuiven, zodat één omweg niet alles bederft.</p>
+  <p>De gemiddelde afstand tussen die punten, gedeeld door de diagonaal van de vorm, is de fout. 0% fout geeft 100 punten, 10% of meer geeft 0. Daartussen kost elke procent 10 punten.</p>
+  <p id="dsNow"></p><p class="sub">De score zegt niets over de afstand en ook niet of iemand de vorm herkent. Een aanloop vanaf een verre vaste start telt niet mee.</p>
+  <div class="row"><button data-close>Sluiten</button></div></dialog>
+<dialog id="dShapes" class="wide" aria-labelledby="dhT"><h2 id="dhT" tabindex="-1" autofocus>Kies een vorm</h2>
+  <div class="txt"><label class="lab" for="txtIn">Typ letters of cijfers</label><input id="txtIn" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HOI"><div id="txtPrev" aria-hidden="true"></div><button id="txtGo" class="primary">Gebruik</button></div>
+  <p id="txtHint" class="sub" aria-live="polite"></p>
+  <div id="lib"></div>
+  <div class="row"><button data-close>Sluiten</button></div></dialog>
+<dialog id="dArea" aria-labelledby="daT"><h2 id="daT" tabindex="-1" autofocus>Waar wil je lopen?</h2>
+  <div class="row"><button id="areaMe" class="primary">Begin op mijn locatie</button></div>
+  <label class="lab" for="areaIn">Of zoek een plaats, wijk of park</label><input id="areaIn" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+  <p id="areaHint" class="sub" role="status"></p><ul id="areaList"></ul>
+  <p class="sub">Heel Nederland staat erin. Een gebied is ongeveer 10 bij 10 km en gebruikt eenmalig hooguit 1,5 MB. Daarna werkt het zonder internet.</p>
+  <div class="row"><button data-close>Sluiten</button></div></dialog>
+<dialog id="dSaved" class="wide" aria-labelledby="dvT"><h2 id="dvT" tabindex="-1" autofocus>Mijn routes</h2>
+  <p id="savedMsg" role="status" hidden></p>
+  <ul id="savedList"></ul>
+  <p class="sub">Je routes staan alleen in deze browser, op dit apparaat. Wis je je browsergegevens, dan zijn ze weg. Bewaar daarom af en toe een back-up.</p>
+  <div class="row"><button data-close>Sluiten</button><button id="backup">Back-up bewaren</button><button id="restore">Back-up openen</button><input type="file" id="backFile" accept=".json,application/json" hidden></div></dialog>
+<dialog id="dRun" aria-labelledby="drT"><h2 id="drT" tabindex="-1" autofocus>Route lopen</h2>
+  <p id="drWhat"></p><p id="drHow"></p>
+  <label class="opt"><input type="checkbox" id="drVoice" checked><span>Gesproken aanwijzingen<small>Zet je telefoon niet op stil. Met één oortje hoor je ook het verkeer.</small></span></label>
+  <div class="row"><button id="drLive" class="primary">Start met mijn locatie</button><button id="drSim">Proefloop zonder gps</button><button data-close>Sluiten</button></div>
+  <details id="drList"><summary>Afslagen bekijken<svg class="i" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></summary><ol id="cueList" class="num"></ol></details>
+  <p class="sub">Let altijd op het verkeer en de echte borden. De kaart is een momentopname.</p></dialog>
+<dialog id="dDone" aria-labelledby="ddT"><h2 id="ddT" tabindex="-1" autofocus></h2><p id="ddTxt" class="num"></p>
+  <dl id="ddGrid" class="num"></dl><p id="ddNote" class="sub num"></p><table id="ddKm" class="num" hidden><caption>Tijd per kilometer</caption><tbody></tbody></table><p id="ddMsg" class="sub" role="status"></p>
+  <div class="row"><button id="ddSave" class="primary">Bewaar als gelopen</button><button id="ddGpx">Mijn loop als GPX</button><button data-close>Sluiten</button></div></dialog>
+<dialog id="dInfo" aria-labelledby="diT"><h2 id="diT">Kaartinfo</h2>
+  <table class="num" id="infoTab"></table>
+  <p>Kaartgegevens © OpenStreetMap contributors, beschikbaar onder de Open Database License (ODbL) 1.0: https://www.openstreetmap.org/copyright. De ingesloten, bewerkte gegevens vallen onder dezelfde licentie.</p>
+  <p>Routes berusten op deze momentopname. Controleer zelf de actuele toegankelijkheid en wegwerkzaamheden. Privéterrein, hekken zonder duidelijke doorgang en fietspaden zonder voetgangerstoegang zijn weggelaten. Dat kan soms te streng zijn.</p>
+  <details><summary>Andere of nieuwere kaart gebruiken<svg class="i" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></summary><p>Voer deze query uit op overpass-turbo.eu, exporteer als ruwe OSM-gegevens (JSON) en open dat bestand hier.</p><pre id="query">[out:json][timeout:90];
+(
+  way["highway"](53.195,6.515,53.245,6.625);
+  node(w);
+);
+out body qt;</pre></details>
+  <div class="row"><button data-close>Sluiten</button><button id="openMap2">Kaartbestand openen</button><button id="resetMap" hidden>Ingebouwde kaart terugzetten</button></div></dialog>
+<script id="engine">/*ENGINE*/</script>
+<script>/*SHAPES*/
+/*CODEC*/</script>
+<script>const MAP_DATA=/*MAP*/;
+const DEMO=/*DEMO*/;</script>
+<script>/*NAV*/
+/*LOG*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
